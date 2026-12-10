@@ -1,0 +1,179 @@
+{
+  "originalCount": 735,
+  "uniqueCount": 732,
+  "duplicatesMerged": 3,
+  "uncertainCount": 33,
+  "multiCount": 47,
+  "conflictGroups": 0,
+  "pdfPages": 25,
+  "sources": [
+    {
+      "id": "mil",
+      "name": "MIL1210",
+      "subtitle": "6 đề thi · 20 câu mỗi đề",
+      "file": "MIL1210 Ôn Tập & Thi Thử (120 Câu).html",
+      "color": "blue",
+      "answerNote": "Đáp án có sẵn trong file HTML, chưa được kiểm chứng độc lập.",
+      "originalCount": 120,
+      "count": 120
+    },
+    {
+      "id": "gdqp",
+      "name": "Quân sự chung",
+      "subtitle": "Ngân hàng theo bài & chủ đề",
+      "file": "quiz (1).html",
+      "color": "green",
+      "answerNote": "Giữ đáp án và dấu chưa chắc chắn từ file HTML.",
+      "originalCount": 505,
+      "count": 505
+    },
+    {
+      "id": "pdf",
+      "name": "Đường lối quân sự",
+      "subtitle": "5 đề gốc từ FULL.pdf",
+      "file": "FULL.pdf",
+      "color": "amber",
+      "answerNote": "Đáp án được lấy từ các phương án tô đỏ trong PDF; có câu chọn nhiều đáp án.",
+      "originalCount": 110,
+      "count": 107
+    }
+  ],
+  "sets": [
+    {
+      "id": "mil-1",
+      "source": "mil",
+      "name": "Đề 1 (Mã 25ĐL13.4)",
+      "topic": "MIL1210 · Học phần 1",
+      "count": 20,
+      "originalCount": 20
+    },
+    {
+      "id": "mil-2",
+      "source": "mil",
+      "name": "Đề 2 (Trang 4–7)",
+      "topic": "MIL1210 · Học phần 1",
+      "count": 20,
+      "originalCount": 20
+    },
+    {
+      "id": "mil-3",
+      "source": "mil",
+      "name": "Đề 3 (Mã 25DL13.3 - P1)",
+      "topic": "MIL1210 · Học phần 1",
+      "count": 20,
+      "originalCount": 20
+    },
+    {
+      "id": "mil-4",
+      "source": "mil",
+      "name": "Đề 4 (Trang 10–13)",
+      "topic": "MIL1210 · Học phần 1",
+      "count": 20,
+      "originalCount": 20
+    },
+    {
+      "id": "mil-5",
+      "source": "mil",
+      "name": "Đề 5 (Trang 14–16)",
+      "topic": "MIL1210 · Học phần 1",
+      "count": 20,
+      "originalCount": 20
+    },
+    {
+      "id": "mil-6",
+      "source": "mil",
+      "name": "Đề 6 (Mã 25DL13.3 - P2)",
+      "topic": "MIL1210 · Học phần 1",
+      "count": 20,
+      "originalCount": 20
+    },
+    {
+      "id": "gdqp-sau",
+      "source": "gdqp",
+      "name": "SAU – Quân sự chung (Bài 1–10, ảnh, trực tuyến)",
+      "topic": "Quân sự chung",
+      "count": 222,
+      "originalCount": 222
+    },
+    {
+      "id": "gdqp-truoc",
+      "source": "gdqp",
+      "name": "TRƯỚC – Tọa độ, số hiệu mảnh bản đồ",
+      "topic": "Quân sự chung",
+      "count": 26,
+      "originalCount": 26
+    },
+    {
+      "id": "gdqp-b1",
+      "source": "gdqp",
+      "name": "Bài 1 – Chế độ sinh hoạt, học tập, công tác",
+      "topic": "Quân sự chung",
+      "count": 52,
+      "originalCount": 52
+    },
+    {
+      "id": "gdqp-b2",
+      "source": "gdqp",
+      "name": "Bài 2 – Chế độ nền nếp chính quy, nội vụ",
+      "topic": "Quân sự chung",
+      "count": 67,
+      "originalCount": 67
+    },
+    {
+      "id": "gdqp-b3",
+      "source": "gdqp",
+      "name": "Bài 3 – Quân binh chủng trong quân đội",
+      "topic": "Quân sự chung",
+      "count": 95,
+      "originalCount": 95
+    },
+    {
+      "id": "gdqp-b4",
+      "source": "gdqp",
+      "name": "Bài 4 – Đội hình tiểu đội, trung đội",
+      "topic": "Quân sự chung",
+      "count": 43,
+      "originalCount": 43
+    },
+    {
+      "id": "pdf-1",
+      "source": "pdf",
+      "name": "Đề 1.01",
+      "topic": "Đường lối quân sự",
+      "count": 20,
+      "originalCount": 20
+    },
+    {
+      "id": "pdf-2",
+      "source": "pdf",
+      "name": "Đề 1.03",
+      "topic": "Đường lối quân sự",
+      "count": 20,
+      "originalCount": 20
+    },
+    {
+      "id": "pdf-3",
+      "source": "pdf",
+      "name": "Đề ĐL01",
+      "topic": "Đường lối quân sự",
+      "count": 25,
+      "originalCount": 25
+    },
+    {
+      "id": "pdf-4",
+      "source": "pdf",
+      "name": "Đề L05",
+      "topic": "Đường lối quân sự",
+      "count": 20,
+      "originalCount": 20
+    },
+    {
+      "id": "pdf-5",
+      "source": "pdf",
+      "name": "Đề ĐL04",
+      "topic": "Đường lối quân sự",
+      "count": 25,
+      "originalCount": 25
+    }
+  ]
+}

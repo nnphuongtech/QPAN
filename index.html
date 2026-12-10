@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123b35">
+  <meta name="description" content="Ôn tập GDQP và MIL1210: luyện câu hỏi, ôn câu sai, thi thử và lưu tiến độ. Chạy trực tiếp trên máy, không cần tài khoản.">
+  <title>Trạm Ôn Tập · GDQP & MIL1210</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <div id="app"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="confirm-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><h2 id="dialog-title"></h2><p id="dialog-body"></p><div class="actions"><button class="button secondary" id="dialog-cancel">Quay lại</button><button class="button primary" id="dialog-ok">Xác nhận</button></div></div></dialog>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+  <noscript>Hãy bật JavaScript trong trình duyệt để mở ngân hàng câu hỏi.</noscript>
+  <script src="bank.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

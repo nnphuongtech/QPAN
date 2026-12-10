@@ -1,0 +1,3252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIL1210 - Ôn Tập 120 Câu &amp; Thi Thử Offline</title>
+  <style>
+    /* =========================================================================
+       DESIGN SYSTEM & OFFLINE-FIRST SYSTEM TYPOGRAPHY
+       ========================================================================= */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --border-light: #e2e8f0;
+
+      --brand-primary: #1d4ed8;
+      --brand-primary-hover: #1e40af;
+      --brand-soft: #eff6ff;
+      --brand-border: #bfdbfe;
+
+      --military-green: #14532d;
+      --military-soft: #f0fdf4;
+      --military-border: #bbf7d0;
+
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #7f1d1d;
+
+      --warn-bg: #fef3c7;
+      --warn-border: #d97706;
+      --warn-text: #78350f;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       TOP NAVIGATION & HEADER
+       ========================================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #14532d 0%, #1d4ed8 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--military-soft);
+      color: var(--military-green);
+      border: 1px solid var(--military-border);
+      padding: 1px 8px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .nav-tab {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-tab.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =========================================================================
+       MAIN CONTAINER & STATS BAR
+       ========================================================================= */
+    .main-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-value.green { color: var(--correct-text); }
+    .stat-value.red { color: var(--wrong-text); }
+    .stat-value.blue { color: var(--brand-primary); }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-muted);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brand-primary), #16a34a);
+      border-radius: var(--radius-full);
+      transition: width 0.28s ease;
+    }
+
+    /* =========================================================================
+       TOOLBAR & CONTROLS
+       ========================================================================= */
+    .toolbar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--brand-soft);
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-muted);
+    }
+
+    .btn-success {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background: #166534;
+    }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--wrong-text);
+      border-color: #fca5a5;
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--wrong-bg);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .select-jump {
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       STUDY MODE LAYOUT (QUESTION CARD + SIDE NAVIGATOR)
+       ========================================================================= */
+    .study-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .study-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .q-index-badge {
+      background: var(--brand-primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .q-set-badge {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+    }
+
+    .q-mastery-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+    }
+
+    .q-mastery-badge.mastered {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+    }
+
+    .q-mastery-badge.needs-review {
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+    }
+
+    .q-mastery-badge.unseen {
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+    }
+
+    .q-prompt {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.14s ease;
+      font-size: 0.96rem;
+      line-height: 1.45;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+      transform: translateX(2px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-text {
+      flex: 1;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .option-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--correct-border);
+      border-color: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .option-btn.correct .option-text {
+      color: var(--correct-text);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--wrong-border);
+      border-color: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong .option-text {
+      color: var(--wrong-text);
+      font-weight: 700;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.62;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      border: 1px solid transparent;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--correct-bg);
+      border-color: #86efac;
+      color: var(--correct-text);
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--wrong-bg);
+      border-color: #fca5a5;
+      color: var(--wrong-text);
+    }
+
+    .q-footer-nav {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .shortcut-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       SIDEBAR QUESTION GRID
+       ========================================================================= */
+    .sidebar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot i {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .mini-grid {
+        grid-template-columns: repeat(10, 1fr);
+        max-height: 220px;
+      }
+    }
+
+    .mini-btn {
+      height: 32px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--brand-primary);
+    }
+
+    .mini-btn.current {
+      ring: 2px solid var(--brand-primary);
+      border: 2px solid var(--brand-primary);
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .mini-btn.is-mastered {
+      background: #bbf7d0;
+      border-color: #4ade80;
+      color: #14532d;
+    }
+
+    .mini-btn.is-wrong {
+      background: #fecaca;
+      border-color: #f87171;
+      color: #7f1d1d;
+    }
+
+    .mini-btn.exam-answered {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       MOCK EXAM MODE STYLES
+       ========================================================================= */
+    .exam-setup-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .exam-setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .set-choice-card {
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: left;
+      background: var(--bg-subtle);
+      transition: all 0.15s ease;
+    }
+
+    .set-choice-card:hover {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .set-choice-card.selected {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+    }
+
+    .set-choice-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .set-choice-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .exam-top-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timer-box {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      border: 1px solid var(--brand-border);
+    }
+
+    .timer-box.warning {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .timer-box.danger {
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+      border-color: var(--wrong-border);
+    }
+
+    .result-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .score-big {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--brand-primary);
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+
+    .review-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .review-item.right {
+      border-left: 5px solid var(--correct-border);
+    }
+
+    .review-item.wrong {
+      border-left: 5px solid var(--wrong-border);
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       MODAL DIALOG (NO alert() / confirm())
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .app-footer {
+      max-width: 1160px;
+      margin: 24px auto 0;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-badge" aria-hidden="true">MIL</div>
+        <div>
+          <div class="brand-title">MIL1210 — Ôn Tập 120 Câu &amp; Thi Thử</div>
+          <div class="brand-subtitle">
+            <span>6 đề × 20 câu (120 câu chuẩn)</span>
+            <span class="verified-pill">✓ Đã đối chiếu &amp; kiểm chứng 120/120 đáp án</span>
+            <span>• Chạy 100% Offline</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Chế độ học và thi">
+        <button id="tab-study" class="nav-tab active" role="tab" aria-selected="true" onclick="switchMode('study')">
+          <span>📘 Luyện &amp; Nhớ (120 câu)</span>
+        </button>
+        <button id="tab-exam" class="nav-tab" role="tab" aria-selected="false" onclick="switchMode('exam')">
+          <span>⏱️ Thi Thử 20 Câu (20 phút)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- OVERALL PROGRESS STRIP -->
+    <section class="stats-strip" aria-label="Thống kê tiến độ học tập">
+      <div class="stat-card">
+        <span class="stat-label">Đã thuộc / Đúng gần nhất</span>
+        <span id="stat-mastered" class="stat-value green">0 / 120</span>
+        <div class="progress-track">
+          <div id="stat-progress-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Câu sai / Cần ôn</span>
+        <span id="stat-wrong" class="stat-value red">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Chuỗi đúng hiện tại</span>
+        <span id="stat-streak" class="stat-value blue">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Điểm thi thử cao nhất</span>
+        <span id="stat-best-exam" class="stat-value">—</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODE 1: STUDY & MEMORIZATION (120 SHUFFLED QUESTIONS, SHUFFLED ABCD)
+         ===================================================================== -->
+    <section id="study-view" aria-label="Chế độ luyện và nhớ 120 câu">
+      <div class="toolbar-card">
+        <div class="filter-group" role="group" aria-label="Bộ lọc câu hỏi">
+          <button class="filter-btn active" data-filter="all" onclick="setStudyFilter('all')">
+            Tất cả (<span id="count-all">120</span>)
+          </button>
+          <button class="filter-btn" data-filter="wrong" onclick="setStudyFilter('wrong')">
+            Câu sai / Cần ôn (<span id="count-wrong">0</span>)
+          </button>
+          <button class="filter-btn" data-filter="unseen" onclick="setStudyFilter('unseen')">
+            Chưa làm (<span id="count-unseen">120</span>)
+          </button>
+          <button class="filter-btn" data-filter="mastered" onclick="setStudyFilter('mastered')">
+            Đã thuộc (<span id="count-mastered">0</span>)
+          </button>
+        </div>
+
+        <div class="action-group">
+          <select id="jump-question-select" class="select-jump" aria-label="Nhảy nhanh tới câu hỏi" onchange="jumpToStudyIndex(this.value)">
+          </select>
+          <button class="btn btn-secondary" onclick="reshuffleAllStudy()">
+            🔀 Xáo trộn lại câu hỏi &amp; A-B-C-D
+          </button>
+          <button class="btn btn-danger-outline" onclick="openResetModal()">
+            ↺ Reset tiến độ
+          </button>
+        </div>
+      </div>
+
+      <div id="study-content" class="study-grid">
+        <div>
+          <div id="study-question-container"></div>
+          <p class="shortcut-hint">
+            Phím tắt: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> hoặc <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> để chọn đáp án • <kbd>Enter</kbd> hoặc <kbd>→</kbd> để chuyển câu tiếp theo.
+          </p>
+        </div>
+
+        <aside class="sidebar-card" aria-label="Danh sách câu hỏi hiện tại">
+          <div class="sidebar-title">
+            <span>Bản đồ câu hỏi</span>
+            <span id="sidebar-filter-count" style="font-size:0.78rem; color:var(--text-muted);"></span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-dot"><i style="background:#bbf7d0; border:1px solid #4ade80;"></i>Đã thuộc</span>
+            <span class="legend-dot"><i style="background:#fecaca; border:1px solid #f87171;"></i>Sai/Cần ôn</span>
+            <span class="legend-dot"><i style="background:#e2e8f0;"></i>Chưa làm</span>
+          </div>
+          <div id="study-mini-grid" class="mini-grid"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODE 2: 20-QUESTION 20-MINUTE MOCK EXAM
+         ===================================================================== -->
+    <section id="exam-view" style="display:none;" aria-label="Chế độ thi thử 20 câu 20 phút">
+      <div id="exam-container"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    Toàn bộ 120 câu hỏi (6 đề × 20 câu) trong tài liệu <strong>MIL1210Final01.pdf</strong> đã được rà soát, chuẩn hóa chính tả và kiểm chứng đáp án đầy đủ. Dữ liệu tiến độ lưu cục bộ trên trình duyệt của bạn (<code>localStorage</code>).
+  </footer>
+
+  <!-- CUSTOM CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+    <div class="modal-card">
+      <div id="modal-title-text" class="modal-title">Xác nhận thao tác</div>
+      <div id="modal-body-text" class="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal()">Hủy</button>
+        <button id="modal-confirm-btn" class="btn btn-primary">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. COMPLETE VERIFIED DATASET OF ALL 120 QUESTIONS (6 SETS x 20 QUESTIONS)
+       Each item has:
+         - id: global unique ID (1..120)
+         - setNum: 1..6 (corresponding to the 6 exam sections in ML1210Final01.pdf)
+         - setLabel: readable section name
+         - qNumInSet: 1..20
+         - q: full question stem
+         - opts: array of 4 option strings [opt0, opt1, opt2, opt3]
+         - ans: index (0..3) of the verified correct option in `opts`
+       ========================================================================= */
+    const QUESTIONS_DATA = [
+      // ===================== ĐỀ 1 (Trang 1 - 3: Câu 1 -> Câu 20) =====================
+      {
+        id: 1, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 1,
+        q: "Đâu là nguyên tắc cốt lõi khi quy hoạch không gian kinh tế biển đảo gắn với thế trận QPAN?",
+        opts: [
+          "Ưu tiên phát triển hạ tầng dân sự trước nhằm tạo tiền đề xây dựng căn cứ.",
+          "Tổ chức thế trận quốc phòng toàn dân làm bệ đỡ cho kinh tế biển phát triển.",
+          "Đồng bộ hóa phân vùng kinh tế với hệ thống phòng thủ dân sự trên biển.",
+          "Giới hạn quyền khai thác tài nguyên của doanh nghiệp tư nhân vùng xa bờ."
+        ],
+        ans: 1
+      },
+      {
+        id: 2, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 2,
+        q: "Theo tư tưởng Hồ Chí Minh, Quân đội nhân dân Việt Nam có mấy nhiệm vụ chính?",
+        opts: [
+          "Hai nhiệm vụ: Chiến đấu và công tác.",
+          "Ba nhiệm vụ: Chiến đấu, công tác và sản xuất.",
+          "Bốn nhiệm vụ: Chiến đấu, công tác, sản xuất và học tập.",
+          "Năm nhiệm vụ: SSCĐ, chiến đấu, lao động, sản xuất và phát triển khoa học kỹ thuật."
+        ],
+        ans: 1
+      },
+      {
+        id: 3, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 3,
+        q: "Nguồn gốc sâu xa (nguồn gốc kinh tế) nảy sinh chiến tranh theo quan điểm Mác - Ăngghen là gì?",
+        opts: [
+          "Sự xuất hiện và tồn tại của chế độ chiếm hữu tư nhân về tư liệu sản xuất (chế độ tư hữu).",
+          "Bản năng hiếu chiến tự nhiên của con người.",
+          "Sự phân chia xã hội thành nhà nước thống trị và bị trị.",
+          "Giải quyết nhân khẩu thừa do gia tăng về dân số."
+        ],
+        ans: 0
+      },
+      {
+        id: 4, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 4,
+        q: "Để chuẩn bị thế trận CTND, Đại hội XIV yêu cầu xây dựng mô hình phòng thủ nào vững chắc nhất?",
+        opts: [
+          "Hệ thống phòng thủ quốc gia.",
+          "Khu vực phòng thủ tỉnh, thành phố.",
+          "Phòng thủ chiến lược liên vùng.",
+          "Thế trận quốc phòng toàn dân."
+        ],
+        ans: 1
+      },
+      {
+        id: 5, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 5,
+        q: "Một trong những nhiệm vụ của lực lượng vũ trang nhân dân Việt Nam hiện nay là?",
+        opts: [
+          "Tổ chức huấn luyện cho toàn dân về khả năng sẵn sàng chiến đấu.",
+          "Tổ chức và hướng dẫn quần chúng nhân dân thực hiện nhiệm vụ bảo vệ Tổ quốc.",
+          "Cùng toàn dân xây dựng đất nước.",
+          "Xây dựng khu kinh tế quốc phòng và hướng dẫn cho nhân dân thực hiện theo."
+        ],
+        ans: 2
+      },
+      {
+        id: 6, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 6,
+        q: "Khi chuyển đất nước sang trạng thái chiến tranh, cơ quan nào có thẩm quyền tổng động viên nền kinh tế quốc dân?",
+        opts: [
+          "Ủy ban Thường vụ Quốc hội ra nghị quyết, Chủ tịch nước ban bố lệnh.",
+          "Thủ tướng Chính phủ ra quyết định áp dụng cho tất cả bộ ngành.",
+          "Bộ Quốc phòng chủ trì phối hợp với Bộ Kế hoạch và Đầu tư.",
+          "Hội đồng Quốc phòng và An ninh trực tiếp điều hành toàn diện."
+        ],
+        ans: 0
+      },
+      {
+        id: 7, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 7,
+        q: "Vai trò của quần chúng nhân dân trong bảo vệ ANTQ là?",
+        opts: [
+          "Điều tra, xử lý tội phạm.",
+          "Có khả năng phát hiện, quản lí, giáo dục để thu hẹp dần các đối tượng phạm tội.",
+          "Quản lý, giáo dục, cải tạo tội phạm.",
+          "Có khả năng phát hiện, phối hợp xử lý các đối tượng phạm tội."
+        ],
+        ans: 1
+      },
+      {
+        id: 8, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 8,
+        q: "Nhiệm vụ động viên quốc phòng bao gồm:",
+        opts: [
+          "Bảo đảm nhu cầu quốc phòng trong chiến tranh.",
+          "Bảo đảm nhu cầu quốc phòng khi chiến tranh kéo dài.",
+          "Động viên bảo đảm nhu cầu kinh tế, quân sự cho chiến tranh.",
+          "Động viên bảo đảm nhu cầu quốc phòng năm đầu chiến tranh."
+        ],
+        ans: 3
+      },
+      {
+        id: 9, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 9,
+        q: "Theo Luật Quốc phòng năm 2018, Lực lượng vũ trang nhân dân được xây dựng trên nền tảng nào?",
+        opts: [
+          "Chính trị, tinh thần, nhân lực, vật lực, tài chính.",
+          "Khoa học công nghệ và tiềm lực quân sự.",
+          "Ngoại giao, kinh tế, chính trị.",
+          "Quân sự, an ninh, kinh tế."
+        ],
+        ans: 0
+      },
+      {
+        id: 10, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 10,
+        q: "Phương châm chỉ đạo của Đảng về bảo vệ Tổ quốc trong tình hình mới là:",
+        opts: [
+          "Kiên định về mục tiêu, nguyên tắc về sách lược; linh hoạt, mềm dẻo về chiến lược.",
+          "Kiên định về sách lược, mềm dẻo về chiến lược.",
+          "Kiên định về mục tiêu, nguyên tắc cả trong chiến lược và sách lược.",
+          "Kiên định về mục tiêu, nguyên tắc về chiến lược; linh hoạt, mềm dẻo về sách lược."
+        ],
+        ans: 3
+      },
+      {
+        id: 11, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 11,
+        q: "Theo Nghị quyết số 252/2025/QH15, vùng kinh tế-xã hội Bắc Trung Bộ gồm những tỉnh, thành phố nào?",
+        opts: [
+          "Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Trị.",
+          "Huế, Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Trị.",
+          "Huế, Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Trị, Quảng Ngãi.",
+          "Huế, Đà Nẵng, Quảng Bình, Quảng Trị."
+        ],
+        ans: 1
+      },
+      {
+        id: 12, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 12,
+        q: "Bộ phận nào giữ vai trò cốt lõi, quyết định cao nhất trong cấu trúc Nghệ thuật quân sự Việt Nam?",
+        opts: [
+          "Nghệ thuật chiến dịch vạch kế hoạch trận đánh.",
+          "Chiến thuật điều động các lực lượng trên chiến trường.",
+          "Nghệ thuật kết hợp các mặt trận ngoại giao.",
+          "Chiến lược quân sự vạch phương hướng tổng thể."
+        ],
+        ans: 3
+      },
+      {
+        id: 13, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 13,
+        q: "Cao điểm xây dựng các xã biên giới không ma túy hiện nay minh chứng cho nội dung nào trong cốt lõi an ninh Đại hội XIV?",
+        opts: [
+          "Chống tệ nạn xã hội vùng biên giới.",
+          "Phát huy thế trận quốc phòng vùng biên.",
+          "Tự chủ chiến lược về an ninh quốc gia.",
+          "Ngăn ngừa rủi ro từ sớm từ xa."
+        ],
+        ans: 2
+      },
+      {
+        id: 14, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 14,
+        q: "Hiện nay, đường cơ sở của Việt Nam được xây dựng theo phương pháp nào?",
+        opts: [
+          "Theo phương pháp Đường cơ sở thông thường.",
+          "Theo hai phương pháp là đường cơ sở thẳng và đường cơ sở thông thường.",
+          "Theo đặc điểm địa lý và tự nhiên của các quốc gia ven biển.",
+          "Theo phương pháp Đường cơ sở thẳng."
+        ],
+        ans: 1
+      },
+      {
+        id: 15, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 15,
+        q: "Nghệ thuật lấy nhỏ thắng lớn, lấy ít địch nhiều, lấy yếu chống mạnh là sản phẩm của tư duy quân sự nào?",
+        opts: [
+          "Lấy mưu thắng lực.",
+          "Lấy ý chí thắng lực.",
+          "Lấy thế thắng lực.",
+          "Lấy sách lược thắng lực."
+        ],
+        ans: 2
+      },
+      {
+        id: 16, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 16,
+        q: "Khái niệm trật tự an toàn xã hội là?",
+        opts: [
+          "Là trạng thái xã hội bình yên trên cơ sở quy phạm pháp luật và các quy tắc chuẩn mực đạo đức.",
+          "Là điều kiện để đảm bảo sự phát triển ổn định, bền vững của quốc gia, xã hội.",
+          "Là sự nghiệp của toàn dân để giữ gìn cuộc sống bình yên, hạnh phúc.",
+          "Là trạng thái bình yên, hạnh phúc của mỗi người dân."
+        ],
+        ans: 0
+      },
+      {
+        id: 17, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 17,
+        q: "Tác dụng của phong trào Toàn dân bảo vệ an ninh Tổ quốc là?",
+        opts: [
+          "Hình thức cơ bản để đảm bảo ổn định trật tự.",
+          "Hình thức cơ bản để huy động sức dân đảm bảo ổn định trật tự.",
+          "Hình thức cơ bản để tập hợp, phát huy quyền làm chủ của quần chúng nhân dân trong lĩnh vực ANTT.",
+          "Hình thức cơ bản để bắt buộc người dân tham gia."
+        ],
+        ans: 2
+      },
+      {
+        id: 18, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 18,
+        q: "Tư duy mới của Đảng về cơ chế \"Dân biết, dân bàn, dân làm, dân kiểm tra\" trong phong trào ANTT?",
+        opts: [
+          "Thu hẹp quyền giám sát của dân tại các địa bàn đô thị hóa nhanh.",
+          "Giao cho dân quyền lập biên bản và xử phạt các vi phạm hành chính.",
+          "Bổ sung thêm hai vế hành động chiến lược: \"dân giám sát, dân thụ hưởng\".",
+          "Nhân dân được tự quyền xây dựng các tiêu chuẩn an ninh riêng biệt."
+        ],
+        ans: 2
+      },
+      {
+        id: 19, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 19,
+        q: "Khi chưa đến mức ban bố tình trạng khẩn cấp, thẩm quyền điều động DQTV ngoài phạm vi tỉnh thuộc về ai?",
+        opts: [
+          "Thủ tướng Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam.",
+          "Tư lệnh Quân khu nơi lực lượng DQTV đóng quân.",
+          "Bộ trưởng Bộ Quốc phòng Việt Nam.",
+          "Tổng Tham mưu trưởng Quân đội nhân dân Việt Nam."
+        ],
+        ans: 3
+      },
+      {
+        id: 20, setNum: 1, setLabel: "Đề 1 (Mã 25ĐL13.4)", qNumInSet: 20,
+        q: "Bản chất giai cấp quyết định mục tiêu chiến đấu, nhiệm vụ chính trị và chức năng xã hội của Quân đội thể hiện ở...?",
+        opts: [
+          "Bản chất giai cấp của quân đội về mặt tinh thần.",
+          "Bản chất giai cấp của quân đội về mặt chính trị.",
+          "Bản chất giai cấp của quân đội về mặt tư tưởng.",
+          "Bản chất giai cấp của quân đội về mặt tổ chức."
+        ],
+        ans: 1
+      },
+
+      // ===================== ĐỀ 2 (Trang 4 - 7: Câu 1 -> Câu 20) =====================
+      {
+        id: 21, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 1,
+        q: "Văn kiện ĐH Đảng 14 xác định tính chất cốt lõi của nền quốc phòng toàn dân nước ta là gì?",
+        opts: [
+          "Là nền quốc phòng độc lập, tự chủ, hiện đại, lưỡng dụng.",
+          "Nền quốc phòng toàn dân kết hợp chặt chẽ an ninh nhân dân.",
+          "Là hệ thống phòng thủ dân sự chủ động, sẵn sàng chiến đấu.",
+          "Nền quốc phòng mang tính hòa bình, tự vệ, vì nhân dân."
+        ],
+        ans: 3
+      },
+      {
+        id: 22, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 2,
+        q: "Nội dung nào được xem là cơ sở quan trọng nhất để lập kế hoạch xây dựng và huy động LLDBĐV?",
+        opts: [
+          "Công tác tạo nguồn.",
+          "Đăng kí quản lí nguồn.",
+          "Tổ chức biên chế đơn vị.",
+          "Huấn luyện quân sự cho lực lượng dự bị động viên."
+        ],
+        ans: 0
+      },
+      {
+        id: 23, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 3,
+        q: "Tinh thần Đại hội XIV xác định nội dung cốt lõi của an ninh quốc gia hiện nay là gì?",
+        opts: [
+          "Bảo đảm trạng thái ổn định vững chắc của chế độ chính trị.",
+          "Bảo vệ vững chắc chủ quyền lãnh thổ và biên giới quốc gia.",
+          "Sự bất khả xâm phạm độc lập, chủ quyền, toàn vẹn Tổ quốc.",
+          "Giữ vững an ninh chính trị, trật tự an toàn xã hội đất nước."
+        ],
+        ans: 2
+      },
+      {
+        id: 24, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 4,
+        q: "Trong bối cảnh mới, Đại hội XIV định hướng phát triển NTQS nước ta dựa trên nền tảng chiến lược nào?",
+        opts: [
+          "Chiến lược quốc phòng Việt Nam.",
+          "Chiến tranh nhân dân bảo vệ Tổ quốc.",
+          "Chiến lược quân sự Việt Nam.",
+          "Chiến lược bảo vệ biên giới quốc gia."
+        ],
+        ans: 1
+      },
+      {
+        id: 25, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 5,
+        q: "Trước bối cảnh phức tạp hiện nay, Đại hội XIV định hình một cách tiếp cận mới nào về bảo vệ chủ quyền biển đảo nước ta?",
+        opts: [
+          "Bảo vệ bằng sức mạnh tổng hợp đa diện.",
+          "Sử dụng tổng hợp các biện pháp pháp lý.",
+          "Xây dựng thế trận an ninh trên biển.",
+          "Phát huy sức mạnh tổng hợp đất nước."
+        ],
+        ans: 0
+      },
+      {
+        id: 26, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 6,
+        q: "Theo tư tưởng Hồ Chí Minh, công tác bảo vệ an ninh trật tự muốn thành công phải dựa vào yếu tố nào?",
+        opts: [
+          "Hiện đại hóa lực lượng công an.",
+          "Nâng cao trình độ chuyên môn nghiệp vụ.",
+          "Công tác vận động quần chúng nhân dân.",
+          "Tăng cường công tác trấn áp tội phạm."
+        ],
+        ans: 2
+      },
+      {
+        id: 27, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 7,
+        q: "Mục đích của việc xây dựng lực lượng Dự bị động viên là gì?",
+        opts: [
+          "Để chuẩn bị nguồn lực, sẵn sàng mở rộng lực lượng khi có tình huống chiến tranh.",
+          "Là nhân tố quyết định đến thắng lợi trong chiến tranh bảo vệ Tổ quốc.",
+          "Là một trong những nhiệm vụ cơ bản nhất góp phần giảm bớt ngân sách quốc phòng hàng năm.",
+          "Là nhiệm vụ chính trị thường xuyên của toàn Đảng, toàn dân, toàn quân."
+        ],
+        ans: 0
+      },
+      {
+        id: 28, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 8,
+        q: "Bản chất cách mạng của Lực lượng vũ trang nhân dân Việt Nam phụ thuộc trực tiếp vào yếu tố nào?",
+        opts: [
+          "Công tác giáo dục, quán triệt sâu rộng các chủ trương chính sách của Đảng, Nhà nước.",
+          "Bản chất giai cấp công nhân do Đảng Cộng sản lãnh đạo.",
+          "Mục đích tự vệ và tính chất nhân dân của lực lượng.",
+          "Thành phần xuất thân giai cấp của đại đa số cán bộ, chiến sĩ."
+        ],
+        ans: 1
+      },
+      {
+        id: 29, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 9,
+        q: "Hoạt động bảo vệ an ninh quốc gia bao gồm:",
+        opts: [
+          "Phòng ngừa, phát hiện, ngăn chặn các hoạt động xâm phạm an ninh.",
+          "Bảo vệ bí mật nhà nước và các mục tiêu trọng điểm.",
+          "Giữ vững ổn định chính trị và trật tự an toàn xã hội.",
+          "Cả A, B và C đều đúng."
+        ],
+        ans: 3
+      },
+      {
+        id: 30, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 10,
+        q: "Mục đích cao nhất của việc xây dựng nền quốc phòng toàn dân trong kỷ nguyên mới là gì?",
+        opts: [
+          "Giữ vững môi trường hòa bình ổn định để phát triển.",
+          "Kiên quyết bảo đảm cao nhất lợi ích quốc gia dân tộc.",
+          "Bảo vệ vững chắc độc lập, chủ quyền, tạo thế phát triển.",
+          "Đập tan mọi âm mưu diễn biến hòa bình của địch."
+        ],
+        ans: 2
+      },
+      {
+        id: 31, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 11,
+        q: "Theo tư duy Đại hội XIV, nguồn lực cốt lõi nhất tiến hành chiến tranh nhân dân BVTQ bắt nguồn từ đâu?",
+        opts: [
+          "Tiềm lực kinh tế quốc phòng.",
+          "Khối đại đoàn kết toàn dân tộc.",
+          "Thế trận an ninh nhân dân.",
+          "Sức mạnh khoa học công nghệ."
+        ],
+        ans: 1
+      },
+      {
+        id: 32, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 12,
+        q: "Khi đối phó vũ khí công nghệ cao, nghệ thuật quân sự mới chỉ đạo vận dụng phương châm tác chiến nào để vô hiệu hóa kẻ thù?",
+        opts: [
+          "Kiên quyết kiên trì bảo vệ Tổ quốc.",
+          "Bảo vệ Tổ quốc từ sớm từ xa.",
+          "Chủ động phòng ngự từ sớm từ xa.",
+          "Nghệ thuật độc lập tác chiến chiến lược."
+        ],
+        ans: 2
+      },
+      {
+        id: 33, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 13,
+        q: "Vị trí của phong trào Toàn dân bảo vệ an ninh Tổ quốc:",
+        opts: [
+          "Là nền tảng cơ bản của mọi phong trào trong cả nước cũng như từng địa phương.",
+          "Là một bộ phận gắn bó chặt chẽ với phong trào cách mạng khác.",
+          "Là một hình thức hoạt động tự giác, có tổ chức của các địa phương.",
+          "Là hoạt động quyết định sự phát triển của xã hội."
+        ],
+        ans: 1
+      },
+      {
+        id: 34, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 14,
+        q: "Nội dung nào là chủ đạo trong nghệ thuật quân sự Việt Nam từ khi có Đảng lãnh đạo?",
+        opts: [
+          "Nghệ thuật chiến lược.",
+          "Chiến thuật quân sự.",
+          "Nghệ thuật chiến dịch.",
+          "Sách lược chiến tranh."
+        ],
+        ans: 0
+      },
+      {
+        id: 35, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 15,
+        q: "Sự khác biệt bản chất giữa chủ quyền tại lãnh hải và quyền chủ quyền tại vùng đặc quyền kinh tế là gì?",
+        opts: [
+          "Lãnh hải thuộc chủ quyền hoàn toàn đầy đủ; vùng đặc quyền kinh tế có quyền tài phán hạn chế.",
+          "Lãnh hải áp dụng pháp luật quốc gia; vùng đặc quyền kinh tế chỉ tuân thủ thông lệ quốc tế.",
+          "Lãnh hải có biên giới quốc gia; vùng đặc quyền kinh tế chỉ thực thi quyền lợi ích kinh tế.",
+          "Lãnh hải cấm hoàn toàn tàu nước ngoài; vùng đặc quyền kinh tế cho phép tự do hàng hải."
+        ],
+        ans: 0
+      },
+      {
+        id: 36, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 16,
+        q: "Một trong những quan điểm, nguyên tắc xây dựng lực lượng dự bị động viên là:",
+        opts: [
+          "Bảo đảm số lượng đủ, chất lượng cao toàn diện, rộng khắp, sẵn sàng chiến đấu cao.",
+          "Bảo đảm số lượng đủ, chất lượng cao, xây dựng toàn diện nhưng có trọng tâm, trọng điểm.",
+          "Bảo đảm toàn diện thường có trọng điểm chủ yếu tập trung xây dựng chất lượng.",
+          "Bảo đảm số lượng đông, chất lượng cao cho những đơn vị sẵn sàng chiến đấu."
+        ],
+        ans: 1
+      },
+      {
+        id: 37, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 17,
+        q: "Nội dung nào phản ánh đúng nhất vai trò của nhiệm vụ “Giữ gìn trật tự, an toàn xã hội”?",
+        opts: [
+          "Thiết lập trạng thái an ninh chính trị, bảo vệ tuyệt đối lợi ích chiến lược của quốc gia.",
+          "Chuyển hóa toàn diện biện pháp quản lý kinh tế hành chính vĩ mô của bộ máy Nhà nước.",
+          "Kiểm soát, triệt tiêu các nguy cơ an ninh phi truyền thống mang tính chất xuyên biên giới.",
+          "Quản trị xã hội bằng pháp luật, bảo đảm trực tiếp môi trường sống an toàn, bình yên của nhân dân."
+        ],
+        ans: 3
+      },
+      {
+        id: 38, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 18,
+        q: "Đảng quy định điều kiện đủ để thành lập lực lượng Tự vệ tại tập đoàn kinh tế tư nhân là gì?",
+        opts: [
+          "Doanh nghiệp đạt doanh thu chiến lược lớn và có ban chỉ huy quân sự tự quản.",
+          "Doanh nghiệp hoạt động lâu năm tại địa bàn biên giới hải đảo đặc biệt khó khăn.",
+          "Phải có tổ chức Đảng Cộng sản Việt Nam lãnh đạo tại doanh nghiệp đó.",
+          "Được sự phê duyệt thống nhất của Ủy ban nhân dân cấp tỉnh sở tại."
+        ],
+        ans: 2
+      },
+      {
+        id: 39, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 19,
+        q: "Đối tượng nòng cốt giữ vai trò tham mưu tổ chức phong trào bảo vệ an ninh tại cơ sở là ai?",
+        opts: [
+          "Ban Chỉ đạo phòng chống tội phạm, tệ nạn xã hội cấp Trung ương.",
+          "Lực lượng Công an phối hợp với các tổ chức chính trị xã hội.",
+          "Ủy ban nhân dân và Hội đồng nhân dân các cấp tại địa phương.",
+          "Lực lượng vũ trang nhân dân đóng quân trên địa bàn cơ sở."
+        ],
+        ans: 1
+      },
+      {
+        id: 40, setNum: 2, setLabel: "Đề 2 (Trang 4–7)", qNumInSet: 20,
+        q: "Nghệ thuật kết hợp đấu tranh giữa các mặt trận quân sự, chính trị, ngoại giao và binh vận thì mặt trận nào có tính quyết định đến thắng lợi của chiến tranh?",
+        opts: [
+          "Mặt trận ngoại giao.",
+          "Mặt trận chính trị.",
+          "Mặt trận binh vận.",
+          "Mặt trận quân sự."
+        ],
+        ans: 3
+      },
+
+      // ===================== ĐỀ 3 (Trang 7 - 10: Câu 1 -> Câu 20) =====================
+      {
+        id: 41, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 1,
+        q: "Đối tượng nào được xác định giữ vai trò nòng cốt trong sự nghiệp bảo vệ an ninh quốc gia?",
+        opts: [
+          "Lực lượng chuyên trách bảo vệ an ninh quốc gia tại địa phương.",
+          "Toàn bộ hệ thống chính trị dưới sự lãnh đạo của Đảng.",
+          "Cơ quan công an và cơ quan biên phòng trực thuộc bộ.",
+          "Lực lượng Công an nhân dân phối hợp quân đội."
+        ],
+        ans: 3
+      },
+      {
+        id: 42, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 2,
+        q: "Nội dung nào thể hiện bước đột phá lý luận về xây dựng tiềm lực chính trị tinh thần hiện nay?",
+        opts: [
+          "Xây dựng lòng tin chiến lược của Việt Nam trên trường quốc tế.",
+          "Kiên quyết giữ vững và tăng cường sự lãnh đạo của Đảng.",
+          "Đẩy mạnh công tác xây dựng \"thế trận lòng dân\" vững mạnh.",
+          "Giáo dục lòng yêu nước, niềm tin đối với chế độ xã hội."
+        ],
+        ans: 2
+      },
+      {
+        id: 43, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 3,
+        q: "Lực lượng trong chiến tranh nhân dân được tổ chức như thế nào?",
+        opts: [
+          "Tổ chức thành nhiều lực lượng trên khắp cả nước.",
+          "Tổ chức chặt chẽ thành lực lượng quần chúng rộng rãi và lực lượng quân sự.",
+          "Tổ chức thành lực lượng đánh địch trên mặt trận quân sự và ngoại giao.",
+          "Tổ chức thành hai lực lượng là lực lượng nhân dân và lực lượng vũ trang."
+        ],
+        ans: 1
+      },
+      {
+        id: 44, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 4,
+        q: "Theo Công ước Luật biển 1982, mỗi quốc gia ven biển có những quyền khác nhau gì?",
+        opts: [
+          "Chủ quyền, quyền chủ quyền và quyền tài phán quốc gia.",
+          "Quyền tài phán trong việc cho phép quốc gia khác hoạt động.",
+          "Quyền quyết định, quyền tài phán quốc gia trên biển.",
+          "Quyền chủ quyền, quyền quyết định và quyền định đoạt."
+        ],
+        ans: 0
+      },
+      {
+        id: 45, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 5,
+        q: "Theo quan điểm của CN Mác-Lênin, nguồn gốc trực tiếp dẫn đến chiến tranh là:",
+        opts: [
+          "Trong xã hội xuất hiện chế độ tư hữu về tư liệu sản xuất và nhà nước.",
+          "Trong xã hội xuất hiện mâu thuẫn lợi ích nhóm.",
+          "Trong xã hội xuất hiện nhiều thành phần kinh tế.",
+          "Trong xã hội xuất hiện giai cấp và đối kháng giai cấp."
+        ],
+        ans: 3
+      },
+      {
+        id: 46, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 6,
+        q: "Phương hướng xây dựng QĐND Việt Nam hiện nay là tập trung xây dựng quân đội theo hướng:",
+        opts: [
+          "Cách mạng, chính quy, tinh nhuệ, từng bước hiện đại.",
+          "Cách mạng, chính quy, tinh nhuệ, hiện đại.",
+          "Tinh gọn, mạnh, hiệu quả, sẵn sàng chiến đấu cao.",
+          "Vững mạnh, rộng khắp, lấy chất lượng là chính."
+        ],
+        ans: 1
+      },
+      {
+        id: 47, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 7,
+        q: "Nguyên tắc lãnh đạo của Đảng đối với Lực lượng vũ trang nhân dân VN được xác định như thế nào?",
+        opts: [
+          "Lãnh đạo tuyệt đối, trực tiếp thông qua các tổ chức chính trị.",
+          "Lãnh đạo thông qua hệ thống pháp luật của Nhà nước.",
+          "Lãnh đạo tuyệt đối, trực tiếp về mọi mặt, không chia sẻ quyền.",
+          "Lãnh đạo tối cao về mặt chiến lược quân sự thời kỳ mới."
+        ],
+        ans: 2
+      },
+      {
+        id: 48, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 8,
+        q: "Bẫy tư duy nguy hiểm nhất khi thực hiện kết hợp kinh tế và QPAN ở các địa bàn chiến lược là gì?",
+        opts: [
+          "Chỉ chú trọng tăng trưởng kinh tế thuần túy mà coi nhẹ thế trận an ninh.",
+          "Đầu tư kiên cố hóa trận địa quân sự gây lãng phí tài nguyên đất.",
+          "Phân bổ ngân sách quốc phòng đồng đều cho mọi đối tượng cư dân.",
+          "Thu hút đầu tư nước ngoài vào kinh tế cửa khẩu vùng biên giới."
+        ],
+        ans: 0
+      },
+      {
+        id: 49, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 9,
+        q: "Đại hội XIV bổ sung phương thức tác chiến nào của địch mà chiến tranh nhân dân cần phòng ngừa?",
+        opts: [
+          "Chiến tranh tâm lý số.",
+          "Tác chiến điện tử diện rộng.",
+          "Chiến tranh thông tin tích hợp.",
+          "Tấn công mạng đa tầng."
+        ],
+        ans: 2
+      },
+      {
+        id: 50, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 10,
+        q: "Sợi chỉ đỏ xuyên suốt tư tưởng chỉ đạo tác chiến trong lịch sử nghệ thuật quân sự Việt Nam là gì?",
+        opts: [
+          "Mưu phạt tâm công (đánh vào lòng quân địch).",
+          "Phòng thủ kiên cố dựa trên công sự vững chắc.",
+          "Tích cực, chủ động tiến công tiêu diệt kẻ thù.",
+          "Rút lui chiến lược chờ đối phương suy yếu."
+        ],
+        ans: 2
+      },
+      {
+        id: 51, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 11,
+        q: "Thực tiễn đầu tư điện lưới, trường học tại đặc khu Trường Sa hiện nay thể hiện quan điểm chiến lược nào của Đại hội XIV?",
+        opts: [
+          "Xây dựng khu vực phòng thủ kết hợp dân sinh.",
+          "Phát triển kinh tế gắn với quốc phòng biển.",
+          "Ưu tiên hiện đại hóa hạ tầng biển đảo.",
+          "Củng cố thế trận quốc phòng toàn dân tuyến đảo."
+        ],
+        ans: 0
+      },
+      {
+        id: 52, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 12,
+        q: "Theo công ước Quốc tế về Luật biển 1982, mỗi quốc gia tiếp giáp biển có bao nhiêu vùng biển?",
+        opts: [
+          "3 vùng biển.",
+          "4 vùng biển.",
+          "5 vùng biển.",
+          "6 vùng biển."
+        ],
+        ans: 2
+      },
+      {
+        id: 53, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 13,
+        q: "Giải pháp chủ yếu thực hiện kết hợp phát triển kinh tế-xã hội với tăng cường củng cố QP-AN:",
+        opts: [
+          "Hoàn chỉnh hệ thống pháp luật, cơ chế chính sách có liên quan đến thực hiện kết hợp.",
+          "Hoàn thiện các quy hoạch và kế hoạch chiến lược trọng điểm quốc gia ở tầm vĩ mô.",
+          "Phấn đấu đẩy mạnh phát triển kinh tế trở thành cường quốc trên thế giới.",
+          "Phát huy cao độ vai trò lãnh đạo của cán bộ cấp cơ sở trong chỉ đạo thực hiện kết hợp."
+        ],
+        ans: 0
+      },
+      {
+        id: 54, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 14,
+        q: "Biện pháp chiến lược nào được Đại hội XIV nhấn mạnh để hiện đại hóa nền quốc phòng toàn dân?",
+        opts: [
+          "Tập trung xây dựng lực lượng thường trực chính quy, tinh nhuệ.",
+          "Ưu tiên hiện đại hóa các quân chủng, binh chủng chiến lược.",
+          "Phát triển công nghiệp quốc phòng tự chủ, tự lực, lưỡng dụng.",
+          "Đẩy mạnh nghiên cứu và làm chủ vũ khí công nghệ cao."
+        ],
+        ans: 2
+      },
+      {
+        id: 55, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 15,
+        q: "Kinh tế tác động đến Quốc phòng - An ninh như thế nào?",
+        opts: [
+          "Quyết định đến nguồn gốc ra đời, sức mạnh của Quốc phòng - An ninh.",
+          "Quyết định đến việc cung cấp nhân lực, vật lực cho hoạt động Quốc phòng - An ninh.",
+          "Quyết định đến biên chế của lực lượng vũ trang; quyết định đến đường lối chiến lược QP-AN.",
+          "Cả 3 phương án trên."
+        ],
+        ans: 3
+      },
+      {
+        id: 56, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 16,
+        q: "Nội dung \"Tham gia xây dựng tổ chức Đảng, chính quyền cơ sở\" của phong trào thực chất là gì?",
+        opts: [
+          "Giáo dục lòng yêu nước, nâng cao cảnh giác cách mạng, ý thức tự giác bảo vệ an ninh.",
+          "Quần chúng phát hiện, đấu tranh với các biểu hiện tiêu cực, suy thoái của cán bộ.",
+          "Tổ chức các lớp huấn luyện nghiệp vụ điều tra tội phạm chuyên sâu cho quần chúng.",
+          "Lựa chọn, bồi dưỡng những quần chúng tích cực tham gia các tổ chức tự quản cơ sở."
+        ],
+        ans: 1
+      },
+      {
+        id: 57, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 17,
+        q: "Xây dựng lực lượng vũ trang nhân dân gồm mấy bộ phận?",
+        opts: [
+          "Quân đội nhân dân, Công an nhân dân, Dân quân tự vệ.",
+          "Bộ đội chủ lực, bộ đội địa phương và dân quân tự vệ.",
+          "Bộ đội chủ lực, Công an nhân dân và dân quân tự vệ.",
+          "Công an nhân dân, bộ đội địa phương và dân quân tự vệ."
+        ],
+        ans: 1
+      },
+      {
+        id: 58, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 18,
+        q: "Quyền ra lệnh tổng động viên thuộc về...?",
+        opts: [
+          "Chủ tịch Quốc hội.",
+          "Thủ tướng Chính phủ.",
+          "Chủ tịch nước.",
+          "Bộ trưởng Bộ Quốc phòng."
+        ],
+        ans: 2
+      },
+      {
+        id: 59, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 19,
+        q: "Theo quan điểm của chủ nghĩa Mác-Lênin, bản chất giai cấp của quân đội phụ thuộc vào...?",
+        opts: [
+          "Bản chất của con người đã tổ chức ra quân đội đó.",
+          "Bản chất của giai cấp đã tổ chức ra quân đội đó.",
+          "Bản chất của cơ quan đã tổ chức ra quân đội đó.",
+          "Bản chất của Nhà nước đã tổ chức ra quân đội đó."
+        ],
+        ans: 3
+      },
+      {
+        id: 60, setNum: 3, setLabel: "Đề 3 (Mã 25DL13.3 - P1)", qNumInSet: 20,
+        q: "Bản chất cốt lõi phân biệt \"An ninh quốc gia\" với \"Trật tự an toàn xã hội\" theo Luật hiện hành là gì?",
+        opts: [
+          "Sự ổn định của chế độ xã hội chủ nghĩa và chủ quyền đất nước.",
+          "Việc đấu tranh phòng chống các loại tội phạm nguy hiểm bộc phát ở địa bàn.",
+          "Hoạt động duy trì sự an toàn, ổn định của các trục giao thông.",
+          "Việc phòng ngừa, đấu tranh chống lại các tệ nạn xã hội."
+        ],
+        ans: 0
+      },
+
+      // ===================== ĐỀ 4 (Trang 10 - 13: Câu 1 -> Câu 20) =====================
+      {
+        id: 61, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 1,
+        q: "Yêu cầu chiến lược cao nhất đối với ngành bưu chính viễn thông trong nền kinh tế số là gì?",
+        opts: [
+          "Ưu tiên tính bảo mật dữ liệu chiến lược hơn tốc độ phát triển hạ tầng số.",
+          "Đảm bảo an toàn hạ tầng thông tin quốc gia phục vụ điều hành và quốc phòng.",
+          "Kiểm soát tuyệt đối dòng chảy thông tin xuyên biên giới của doanh nghiệp FDI.",
+          "Chuyển dịch toàn bộ cấu trúc dữ liệu kinh tế về hệ thống mật mã quân sự."
+        ],
+        ans: 1
+      },
+      {
+        id: 62, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 2,
+        q: "Bảo vệ Tổ quốc XHCN theo quan điểm Chủ nghĩa Mác - Lênin là gì?",
+        opts: [
+          "Là sức mạnh của cả dân tộc, cả nước kết hợp với sức mạnh thời đại.",
+          "Là trách nhiệm cả dân tộc và nhân dân yêu chuộng hòa bình.",
+          "Là trách nhiệm và nghĩa vụ của cả dân tộc, của giai cấp công nhân và nhân dân lao động.",
+          "Là trách nhiệm của giai cấp công nhân và cả toàn dân tộc thế giới."
+        ],
+        ans: 2
+      },
+      {
+        id: 63, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 3,
+        q: "Theo tư tưởng Hồ Chí Minh nhất thiết phải sử dụng bạo lực cách mạng để làm gì?",
+        opts: [
+          "Để chống lại kẻ thù xâm lược.",
+          "Để giành lấy chính quyền và bảo vệ chính quyền.",
+          "Để xây dựng chế độ mới ấm no, tự do, hạnh phúc.",
+          "Để xây dựng chính quyền mới."
+        ],
+        ans: 1
+      },
+      {
+        id: 64, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 4,
+        q: "Quan điểm Nghị quyết ĐH Đảng 14 xác định phát triển lĩnh vực nào là trung tâm giai đoạn 2026-2030?",
+        opts: [
+          "Khoa học, công nghệ, đổi mới sáng tạo, chuyển đổi số.",
+          "Kinh tế - xã hội và bảo vệ môi trường.",
+          "Kinh tế - xã hội và bảo vệ văn hóa.",
+          "Phát triển văn hóa, tăng cường quốc phòng, an ninh và đẩy mạnh đối ngoại, hội nhập quốc tế."
+        ],
+        ans: 0
+      },
+      {
+        id: 65, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 5,
+        q: "Nội dung quan điểm tự lực, tự cường trong xây dựng lực lượng vũ trang là như thế nào?",
+        opts: [
+          "Tích cực đẩy mạnh huy động mọi nguồn lực của đất nước.",
+          "Tích cực đẩy mạnh và giữ vững ổn định chính trị xã hội.",
+          "Tăng cường đẩy mạnh sự nghiệp công nghiệp hóa, hiện đại hóa đất nước.",
+          "Tích cực đẩy mạnh phát triển kinh tế và thực hành tiết kiệm."
+        ],
+        ans: 3
+      },
+      {
+        id: 66, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 6,
+        q: "Cơ sở lý luận của việc kết hợp phát triển kinh tế với tăng cường củng cố Quốc phòng, An ninh?",
+        opts: [
+          "Quốc phòng, an ninh tạo ra cơ sở vật chất để xây dựng kinh tế.",
+          "Quốc phòng, an ninh tạo ra những biến động kích thích kinh tế phát triển.",
+          "Quốc phòng, an ninh và kinh tế có quan hệ, tác động qua lại lẫn nhau.",
+          "Quốc phòng, an ninh lệ thuộc hoàn toàn vào kinh tế."
+        ],
+        ans: 2
+      },
+      {
+        id: 67, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 7,
+        q: "Tinh thần mới của Đảng về điều chỉnh tổ chức biên chế LL thường trực hiện nay yêu cầu nội dung nào?",
+        opts: [
+          "Mở rộng quy mô quân số và tăng cường các đầu mối trung gian cấp chiến dịch quân sự vĩ mô.",
+          "Điều chỉnh lực lượng theo hướng \"tinh, gọn, mạnh\", cơ động, linh hoạt và tối ưu hóa cấu trúc.",
+          "Duy trì cơ cấu biên chế thời bình gắn với việc tăng tỷ lệ mua sắm khí tài từ nước ngoài.",
+          "Tập trung phân rã một số đơn vị bộ binh để chuyển dịch nhân lực sang mặt trận tác chiến mạng."
+        ],
+        ans: 1
+      },
+      {
+        id: 68, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 8,
+        q: "Thế nào là chủ quyền quốc gia?",
+        opts: [
+          "Là quyền riêng biệt của mỗi quốc gia không ai có thể xâm phạm.",
+          "Là quyền làm chủ của một quốc gia trong phạm vi lãnh thổ của mình.",
+          "Là quyền thiêng liêng bất khả xâm phạm của các quốc gia.",
+          "Là quyền làm chủ một cách độc lập, toàn vẹn và đầy đủ về mặt lập pháp, hành pháp và tư pháp."
+        ],
+        ans: 3
+      },
+      {
+        id: 69, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 9,
+        q: "Phương châm chỉ đạo của Đảng về bảo vệ Tổ quốc trong tình hình mới là:",
+        opts: [
+          "Kiên định về mục tiêu, nguyên tắc về sách lược; linh hoạt, mềm dẻo về chiến lược.",
+          "Kiên định về sách lược, mềm dẻo về chiến lược.",
+          "Kiên định về mục tiêu, nguyên tắc cả trong chiến lược và sách lược.",
+          "Kiên định về sách lược, nguyên tắc chiến lược; linh hoạt, mềm dẻo."
+        ],
+        ans: 0
+      },
+      {
+        id: 70, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 10,
+        q: "Những yếu tố tác động đến việc hình thành nghệ thuật đánh giặc của ông cha ta:",
+        opts: [
+          "Địa lí, Kinh tế, Chính trị, Văn hóa - xã hội.",
+          "Kinh tế, Văn hóa, Chính trị, Kế sách.",
+          "Sáng tạo, Mưu trí, Kiên cường bất khuất.",
+          "Địa lí, Đoàn kết, Yêu nước."
+        ],
+        ans: 0
+      },
+      {
+        id: 71, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 11,
+        q: "Quan điểm của Đảng ta về đối tượng của chiến tranh nhân dân Việt Nam hiện nay là:",
+        opts: [
+          "Những thế lực muốn thôn tính chủ quyền, lãnh thổ của nước ta.",
+          "Các đối tượng tập trung chống phá cách mạng nước ta từ bên ngoài.",
+          "Bất kể thế lực nào có âm mưu và hành động xuyên tạc đường lối, quan điểm của Đảng ta.",
+          "Bất kể thế lực nào có âm mưu và hành động chống phá cách mạng nước ta trong sự nghiệp xây dựng và BVTQ."
+        ],
+        ans: 3
+      },
+      {
+        id: 72, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 12,
+        q: "Tư duy cốt lõi trong Luật Lực lượng DBĐV về chế độ huấn luyện quân nhân dự bị thời kỳ mới là gì?",
+        opts: [
+          "Phải thực hiện huấn luyện tập trung đồng bộ theo phân cấp quản lý của địa phương.",
+          "Huấn luyện theo chỉ tiêu, kế hoạch Chính phủ giao, Bộ Quốc phòng trực tiếp điều hành.",
+          "Huấn luyện tập trung theo mệnh lệnh của Chỉ huy trưởng Bộ chỉ huy quân sự cấp tỉnh.",
+          "Tập trung huấn luyện nâng cao chất lượng chính trị cho toàn bộ đối tượng dự bị nòng cốt."
+        ],
+        ans: 1
+      },
+      {
+        id: 73, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 13,
+        q: "Nghị quyết ĐH 14 của Đảng xác định mục tiêu phát triển chủ yếu 5 năm 2026 - 2030 về kinh tế?",
+        opts: [
+          "Phấn đấu đạt tốc độ tăng trưởng GDP bình quân cho giai đoạn 2026 - 2030 từ 8%/năm trở lên.",
+          "Phấn đấu đạt tốc độ tăng trưởng GDP bình quân cho giai đoạn 2026 - 2030 từ 9%/năm trở lên.",
+          "Phấn đấu đạt tốc độ tăng trưởng GDP bình quân cho giai đoạn 2026 - 2030 từ 10%/năm trở lên.",
+          "Phấn đấu đạt tốc độ tăng trưởng GDP bình quân cho giai đoạn 2026 - 2030 đạt 8,5%/năm."
+        ],
+        ans: 2
+      },
+      {
+        id: 74, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 14,
+        q: "Để ngăn chặn tội phạm lừa đảo công nghệ cao, phong trào bảo vệ an ninh cần tập trung nội dung gì?",
+        opts: [
+          "Phát huy vai trò của các tổ chức cơ yếu, thông tin an ninh.",
+          "Sử dụng các biện pháp kỹ thuật số khu biệt, cô lập nguồn phát.",
+          "Đẩy mạnh xã hội hóa công tác giám sát, xử lý sự cố mạng.",
+          "Đẩy mạnh tuyên truyền nhận diện thủ đoạn, xây dựng cảnh giác số."
+        ],
+        ans: 3
+      },
+      {
+        id: 75, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 15,
+        q: "Cơ cấu của Quân đội nhân dân Việt Nam theo quy định pháp luật bao gồm các thành phần nào?",
+        opts: [
+          "Lực lượng chủ lực, lực lượng địa phương, dân quân tự vệ.",
+          "Lực lượng thường trực và Lực lượng dự bị động viên.",
+          "Bộ đội chủ lực, bộ đội địa phương và bộ đội biên phòng.",
+          "Lực lượng tác chiến hiệp đồng và lực lượng bảo đảm hậu cần."
+        ],
+        ans: 1
+      },
+      {
+        id: 76, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 16,
+        q: "Ông cha ta thực hiện kế sách “Vườn không nhà trống” để đánh giặc là của thời kỳ triều đại nhà nào:",
+        opts: [
+          "Thời kỳ nhà Lê.",
+          "Thời kỳ nhà Lý.",
+          "Thời kỳ nhà Trần.",
+          "Thời kỳ nhà Nguyễn."
+        ],
+        ans: 2
+      },
+      {
+        id: 77, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 17,
+        q: "Tiêu chuẩn căn cốt để đánh giá kết quả bảo vệ an ninh quốc gia kỷ nguyên mới là gì?",
+        opts: [
+          "Sự ổn định chiến lược và niềm tin của nhân dân.",
+          "Chỉ số kéo giảm tỷ lệ tội phạm hình sự tại địa bàn.",
+          "Tính đồng bộ của hệ thống văn bản quy phạm pháp luật.",
+          "Hiệu quả vận hành của các cơ quan chuyên trách an ninh."
+        ],
+        ans: 0
+      },
+      {
+        id: 78, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 18,
+        q: "Quan điểm của Đảng ta trong giải quyết các vấn đề tranh chấp lãnh thổ, biên giới quốc gia:",
+        opts: [
+          "Thông qua ngoại giao bình đẳng trên tinh thần đôi bên cùng có lợi.",
+          "Thông qua đàm phán hòa bình, tôn trọng độc lập, chủ quyền thống nhất toàn vẹn lãnh thổ của nhau.",
+          "Thông qua đối thoại hợp tác vì lợi ích chung của nhau.",
+          "Thông qua trao đổi, tôn trọng, độc lập, toàn vẹn lợi ích kinh tế của nhau."
+        ],
+        ans: 1
+      },
+      {
+        id: 79, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 19,
+        q: "Lực lượng dự bị động viên bao gồm:",
+        opts: [
+          "Quân nhân dự bị và dân quân tự vệ được biên chế vào đơn vị dự bị động viên.",
+          "Quân nhân chuyên nghiệp và chiến sĩ đăng ký, quản lý vào đơn vị dự bị động viên.",
+          "Bộ đội chủ lực, bộ đội địa phương và dân quân tự vệ đăng ký, quản lý vào đơn vị dự bị động viên.",
+          "Quân nhân dự bị và phương tiện kỹ thuật dự bị được đăng ký, quản lý vào đơn vị dự bị động viên."
+        ],
+        ans: 3
+      },
+      {
+        id: 80, setNum: 4, setLabel: "Đề 4 (Trang 10–13)", qNumInSet: 20,
+        q: "“Bản chất giai cấp quyết định mục tiêu chiến đấu, nhiệm vụ chính trị và chức năng xã hội của quân đội” thể hiện ở:",
+        opts: [
+          "Bản chất giai cấp của quân đội về mặt chính trị.",
+          "Bản chất giai cấp của quân đội về mặt tinh thần.",
+          "Bản chất giai cấp của quân đội về mặt tư tưởng.",
+          "Bản chất giai cấp của quân đội về mặt tổ chức."
+        ],
+        ans: 0
+      },
+
+      // ===================== ĐỀ 5 (Trang 14 - 16: Câu 1 -> Câu 20) =====================
+      {
+        id: 81, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 1,
+        q: "Quan điểm của chủ nghĩa Mác – Lênin về chiến tranh:",
+        opts: [
+          "Chiến tranh bắt nguồn ngay từ khi xuất hiện loài người.",
+          "Chiến tranh bắt nguồn từ sự phát triển tất yếu khách quan của loài người.",
+          "Chiến tranh bắt nguồn từ khi xuất hiện các hình thức tôn giáo.",
+          "Chiến tranh bắt nguồn từ khi xuất hiện chế độ tư hữu, có giai cấp và nhà nước."
+        ],
+        ans: 3
+      },
+      {
+        id: 82, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 2,
+        q: "Nền quốc phòng toàn dân, an ninh nhân dân có đặc trưng:",
+        opts: [
+          "Nền quốc phòng - an ninh bảo vệ quyền lợi của dân.",
+          "Nền quốc phòng - an ninh mang tính giai cấp, nhân dân sâu sắc.",
+          "Nền quốc phòng - an ninh có mục đích duy nhất là tự vệ chính đáng.",
+          "Nền quốc phòng - an ninh do yếu tố vật chất và tinh thần tạo thành."
+        ],
+        ans: 2
+      },
+      {
+        id: 83, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 3,
+        q: "Hai nhiệm vụ chiến lược của cách mạng Việt Nam trong giai đoạn hiện nay là:",
+        opts: [
+          "Xây dựng thành công CNXH và bảo vệ vững chắc Tổ quốc Việt Nam XHCN.",
+          "Đẩy mạnh sự nghiệp CNH, HĐH đất nước và xây dựng nền quốc phòng toàn dân vững mạnh.",
+          "Giữ vững độc lập dân tộc và xây dựng Chủ nghĩa xã hội.",
+          "Phát triển kinh tế và củng cố Quốc phòng, An ninh."
+        ],
+        ans: 0
+      },
+      {
+        id: 84, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 4,
+        q: "Chủ tịch Hồ Chí Minh khẳng định sự ra đời của quân đội là:",
+        opts: [
+          "Để lật đổ chế độ cũ, xây dựng chế độ mới XHCN.",
+          "Là một tất yếu có tính quy luật trong đấu tranh giai cấp, đấu tranh dân tộc ở Việt Nam.",
+          "Là một sự kế thừa trong lịch sử chống giặc ngoại xâm của dân tộc.",
+          "Để xây dựng chính quyền, đất nước thực sự của dân, do dân và vì dân."
+        ],
+        ans: 1
+      },
+      {
+        id: 85, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 5,
+        q: "Tư duy Đại hội XIV xác định cội nguồn sức mạnh của nền QP toàn dân bắt nguồn từ đâu?",
+        opts: [
+          "Sức mạnh của lực lượng vũ trang ba thứ quân nòng cốt.",
+          "Tiềm lực quốc phòng toàn dân và thế trận an ninh nhân dân.",
+          "Sức mạnh tổng hợp quốc gia về chính trị, kinh tế, xã hội.",
+          "Sức mạnh tổng hợp từ khối đại đoàn kết toàn dân tộc."
+        ],
+        ans: 3
+      },
+      {
+        id: 86, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 6,
+        q: "Đại hội XIV yêu cầu nghệ thuật kết hợp các mặt trận đấu tranh trong điều kiện mới phải đặc biệt chú trọng không gian nào?",
+        opts: [
+          "Thế trận an ninh thông tin.",
+          "Không gian mạng quốc gia.",
+          "Không gian chiến lược an ninh mạng.",
+          "Hệ thống an ninh mạng quốc gia."
+        ],
+        ans: 1
+      },
+      {
+        id: 87, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 7,
+        q: "Mục tiêu bảo vệ an ninh chính trị nội bộ bối cảnh mới được Đại hội XIV nhấn mạnh thế nào?",
+        opts: [
+          "Bảo vệ chế độ chính trị, bảo vệ Đảng và Nhà nước.",
+          "Tăng cường công tác kiểm tra, giám sát kỷ luật đảng viên.",
+          "Kiên quyết đấu tranh chống suy thoái tư tưởng chính trị, đạo đức.",
+          "Chủ động phòng ngừa, phát hiện âm mưu gián điệp, phản động."
+        ],
+        ans: 0
+      },
+      {
+        id: 88, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 8,
+        q: "Tiến hành chiến tranh xâm lược nước ta, khó khăn cơ bản của địch là:",
+        opts: [
+          "Phải đương đầu với một dân tộc có truyền thống kiên cường bất khuất chống giặc ngoại xâm.",
+          "Tiến hành một cuộc chiến tranh phi nghĩa sẽ bị thế giới lên án.",
+          "Phải tác chiến trong điều kiện địa hình, thời tiết phức tạp.",
+          "Tất cả đều đúng."
+        ],
+        ans: 3
+      },
+      {
+        id: 89, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 9,
+        q: "Hiện nay, nhà nước ta đẩy mạnh chống khai thác IUU trên biển phản ánh nội dung nào trong quan điểm bảo vệ chủ quyền Đại hội XIV?",
+        opts: [
+          "Xác lập và giữ vững chủ quyền quốc gia.",
+          "Quản lý đầy đủ quyền tài phán quốc gia.",
+          "Bảo vệ quyền lợi kinh tế biển Việt Nam.",
+          "Kiên quyết bảo vệ lợi ích trên vùng biển."
+        ],
+        ans: 1
+      },
+      {
+        id: 90, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 10,
+        q: "Khái niệm \"Thế trận quốc phòng toàn dân\" được hiểu như thế nào?",
+        opts: [
+          "Là tổ chức và hướng dẫn quần chúng nhân dân thực hiện thế trận chiến tranh nhân dân.",
+          "Là sự tổ chức, bố trí các lực lượng và tiềm lực quốc phòng trên toàn bộ lãnh thổ.",
+          "Là lực lượng được bố trí theo địa hình để đánh địch tại chỗ phù hợp yêu cầu nhiệm vụ BVTQ.",
+          "Là việc xây dựng các công sự kiên cố phù hợp với thế trận chiến tranh nhân dân BVTQ."
+        ],
+        ans: 1
+      },
+      {
+        id: 91, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 11,
+        q: "Theo Đề án chấn chỉnh tổ chức DQTV, lực lượng nào được ưu tiên tổ chức trạng thái SSCĐ cao nhất?",
+        opts: [
+          "Dân quân cơ động cấp tỉnh và lực lượng phòng không, pháo binh.",
+          "Dân quân tại chỗ của các xã biên giới, hải đảo toàn quốc.",
+          "Tự vệ biển và Dân quân thường trực ở địa bàn trọng điểm quốc phòng.",
+          "Tự vệ tại các tập đoàn kinh tế tư nhân có vốn đầu tư nước ngoài."
+        ],
+        ans: 2
+      },
+      {
+        id: 92, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 12,
+        q: "Luận điểm của Lênin: Chiến tranh là sự kế tục của chính trị phản ánh mối quan hệ biện chứng nào?",
+        opts: [
+          "Đường lối chính trị quyết định mục đích, bản chất và chi phối xuyên suốt tiến trình chiến tranh.",
+          "Chính trị đóng vai trò định hướng ở giai đoạn mở đầu và kết thúc tiến trình bạo lực quân sự.",
+          "Chiến tranh là một hiện tượng độc lập, quy định ngược lại bản chất giai cấp của chính trị.",
+          "Quân sự quyết định mọi hoạt động chính trị khi chiến tranh nổ ra."
+        ],
+        ans: 0
+      },
+      {
+        id: 93, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 13,
+        q: "Mối quan hệ giữa sức mạnh kinh tế và tiềm lực quốc phòng được Đảng khóa XIV định vị thế nào?",
+        opts: [
+          "Sức mạnh kinh tế là điều kiện cần để chuyển hóa thành thực lực quốc phòng.",
+          "Quy mô nền kinh tế định hình giới hạn tối đa của tiềm lực quốc phòng.",
+          "Phát triển kinh tế là phương thức duy nhất để nâng cao năng lực phòng thủ.",
+          "Tiềm lực kinh tế định hướng XHCN làm nền tảng xây dựng tự chủ chiến lược."
+        ],
+        ans: 3
+      },
+      {
+        id: 94, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 14,
+        q: "Nội dung nào sau đây thuộc nguyên tắc xây dựng Lực lượng vũ trang nhân dân Việt Nam?",
+        opts: [
+          "Hoạt động xây dựng LLVTND phải tuân thủ Hiến pháp, pháp luật.",
+          "Xây dựng LLVTND trong điều kiện quốc tế đã thay đổi, có nhiều diễn biến phức tạp.",
+          "Thường xuyên làm tốt công tác chính sách, cán bộ để nâng cao sức mạnh của LLVTND.",
+          "Đảng Cộng sản Việt Nam lãnh đạo tuyệt đối, trực tiếp về mọi mặt."
+        ],
+        ans: 3
+      },
+      {
+        id: 95, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 15,
+        q: "Tiềm lực quân sự, an ninh giữ vai trò như thế nào trong các tiềm lực quốc phòng, an ninh?",
+        opts: [
+          "Là biểu hiện tập trung, trực tiếp sức mạnh, giữ vai trò nòng cốt để bảo vệ Tổ quốc.",
+          "Là cơ sở vật chất của các tiềm lực khác.",
+          "Là nhân tố cơ bản nhất.",
+          "Là nền tảng của tiềm lực chính trị, tinh thần."
+        ],
+        ans: 0
+      },
+      {
+        id: 96, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 16,
+        q: "Yêu cầu \"Tinh nhuệ\" trong xây dựng quân đội, công an được biểu hiện là gì?",
+        opts: [
+          "Lãnh đạo tuyệt đối, trực tiếp về mọi mặt.",
+          "Mọi hoạt động trên các lĩnh vực đều đạt hiệu quả cao.",
+          "Thống nhất ý chí và hành động.",
+          "Quân số đông đảo, hùng hậu."
+        ],
+        ans: 1
+      },
+      {
+        id: 97, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 17,
+        q: "Đại hội XIV định vị phong trào toàn dân bảo vệ an ninh Tổ quốc giữ vai trò chiến lược nào?",
+        opts: [
+          "Là biện pháp cơ bản quản lý hành chính nhà nước về an ninh trật tự.",
+          "Là nội dung cốt lõi của biện pháp vận động quần chúng bảo vệ Pháp luật.",
+          "Là giải pháp chiến lược then chốt nâng cao tiềm lực quốc phòng an ninh.",
+          "Là nền tảng cơ bản vững chắc nhất của sự nghiệp bảo vệ an ninh."
+        ],
+        ans: 3
+      },
+      {
+        id: 98, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 18,
+        q: "Nội dung kết hợp phát triển KTXH với tăng cường, củng cố QPAN ở vùng biển, đảo là?",
+        opts: [
+          "Chú trọng đầu tư phát triển các đội tàu đánh cá cỡ lớn.",
+          "Chú trọng phát triển các doanh nghiệp khai thác thủy sản có quy mô lớn để xuất khẩu.",
+          "Chú trọng đầu tư phát triển chương trình đánh bắt xa bờ.",
+          "Chú trọng phòng chống thiên tai, cứu hộ cứu nạn trên biển."
+        ],
+        ans: 2
+      },
+      {
+        id: 99, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 19,
+        q: "Khái niệm Biên giới quốc gia là gì?",
+        opts: [
+          "Là ranh giới phân định khu vực biên giới trên bộ và trên biển.",
+          "Là ranh giới phân định khu vực biên giới trên bộ và trên không.",
+          "Là đường ranh giới phân định lãnh thổ quốc gia với các quốc gia khác hoặc vùng biển, vùng trời quốc tế.",
+          "Là giới hạn không gian mà quốc gia thực hiện quyền chủ quyền hoàn toàn."
+        ],
+        ans: 2
+      },
+      {
+        id: 100, setNum: 5, setLabel: "Đề 5 (Trang 14–16)", qNumInSet: 20,
+        q: "Đại hội XIV chỉ rõ tính chất chiến tranh nhân dân BVTQ hiện nay mang thêm đặc trưng sâu sắc nữa:",
+        opts: [
+          "Độc lập tự chủ cao độ.",
+          "Tính phòng thủ chiến lược.",
+          "Tính hiện đại tổng hợp.",
+          "Tính chính nghĩa toàn dân."
+        ],
+        ans: 2
+      },
+
+      // ===================== ĐỀ 6 (Trang 17 - 20: Câu 1 -> Câu 20) =====================
+      {
+        id: 101, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 1,
+        q: "Theo tư tưởng Hồ Chí Minh về chiến tranh, tiêu chí để nhận biết một cuộc chiến tranh chính nghĩa là?",
+        opts: [
+          "Là một cuộc chiến tranh phòng ngự.",
+          "Là một cuộc chiến tranh tiến công.",
+          "Là cuộc chiến tranh bảo vệ lợi ích chính đáng của dân tộc.",
+          "Là cuộc chiến tranh xâm lược để xây dựng chính quyền."
+        ],
+        ans: 2
+      },
+      {
+        id: 102, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 2,
+        q: "Trong công cuộc giữ nước của toàn dân tộc, lực lượng nào được xác định là nòng cốt?",
+        opts: [
+          "Lực lượng quần chúng nhân dân.",
+          "Bộ đội chủ lực, bộ đội địa phương.",
+          "Quân đội nhân dân và dân quân tự vệ.",
+          "Lực lượng vũ trang nhân dân."
+        ],
+        ans: 3
+      },
+      {
+        id: 103, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 3,
+        q: "Nghệ thuật đánh giặc của ông cha ta đã giải quyết thành công mâu thuẫn lớn nào trong lịch sử?",
+        opts: [
+          "Giữa yêu cầu bảo vệ đất nước và tiềm lực nhỏ yếu.",
+          "Giữa vũ khí thô sơ và hệ thống thành lũy.",
+          "Giữa tư tưởng hòa bình và âm mưu bành trướng.",
+          "Giữa tác chiến đồng bằng và địa hình rừng núi."
+        ],
+        ans: 0
+      },
+      {
+        id: 104, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 4,
+        q: "Nghệ thuật kết hợp các mặt trận (Quân sự, Chính trị, Ngoại giao) của ông cha ta nhằm mục đích gì?",
+        opts: [
+          "Để cô lập hoàn toàn nền kinh tế của đối phương.",
+          "Để kêu gọi các liên minh quân sự ngoài bảo hộ.",
+          "Để tạo ra sức mạnh tổng hợp giành thắng lợi.",
+          "Để kéo dài thời gian chờ viện trợ quốc tế."
+        ],
+        ans: 2
+      },
+      {
+        id: 105, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 5,
+        q: "Quan điểm Đại hội XIV xác định yếu tố giữ vai trò quyết định đến bản chất giai cấp của chiến tranh nhân dân:",
+        opts: [
+          "Tính nhân dân sâu sắc.",
+          "Sự lãnh đạo của Đảng.",
+          "Mục tiêu độc lập dân tộc.",
+          "Bản chất giai cấp công nhân."
+        ],
+        ans: 1
+      },
+      {
+        id: 106, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 6,
+        q: "Chiến lược Đại hội Đảng XIV xác định mô hình nào giữ vai trò cốt lõi làm phên dậu bảo vệ chủ quyền biên giới đất liền?",
+        opts: [
+          "Các đồn biên phòng chính quy tinh nhuệ.",
+          "Cơ sở chính trị trị an vùng biên giới.",
+          "Lực lượng vũ trang quần chúng rộng khắp.",
+          "Các làng bản biên giới vững mạnh."
+        ],
+        ans: 3
+      },
+      {
+        id: 107, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 7,
+        q: "Bản chất đột phá của khái niệm \"CNQP lưỡng dụng, tự lực chiến lược\" tại Đại hội XIV là gì?",
+        opts: [
+          "Chuyển giao công nghệ quân sự cốt lõi cho các tập đoàn kinh tế dân sự.",
+          "Thu hút FDI để rút ngắn quy trình nghiên cứu, chế tạo vũ khí công nghệ cao.",
+          "Tích hợp năng lực công nghiệp quốc gia vào chuỗi cung ứng thiết bị quốc phòng.",
+          "Coi sự phát triển kinh tế dân sinh là động lực dẫn dắt công nghệ quốc phòng."
+        ],
+        ans: 2
+      },
+      {
+        id: 108, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 8,
+        q: "Để xây dựng thế trận quốc phòng toàn dân vững chắc, Đại hội XIV yêu cầu tập trung mô hình nào?",
+        opts: [
+          "Xây dựng hệ thống phòng thủ dân sự quốc gia vững mạnh.",
+          "Quy hoạch hệ thống công trình quốc phòng, khu quân sự.",
+          "Hoàn thiện hệ thống khu vực phòng thủ tỉnh, thành phố.",
+          "Tổ chức bố trí các đơn vị chiến lược trên địa bàn."
+        ],
+        ans: 2
+      },
+      {
+        id: 109, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 9,
+        q: "Một trong những cơ sở lý luận của sự kết hợp kinh tế với Quốc phòng - An ninh là:",
+        opts: [
+          "Kinh tế quyết định việc cung ứng vật chất cho Quốc phòng - An ninh.",
+          "Kinh tế quyết định đến nguồn gốc ra đời, sức mạnh của Quốc phòng - An ninh.",
+          "Kinh tế quyết định việc cung cấp trang thiết bị cho Quốc phòng - An ninh.",
+          "Kinh tế quyết định việc cung cấp kỹ thuật, công nghệ cho Quốc phòng - An ninh."
+        ],
+        ans: 1
+      },
+      {
+        id: 110, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 10,
+        q: "Hiến pháp quy định bộ máy nào thực hiện chức năng quản lý nhà nước thống nhất cao nhất đối với QPAN?",
+        opts: [
+          "Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam quản lý.",
+          "Bộ Quốc phòng và Bộ Công an trực tiếp phê duyệt.",
+          "Ủy ban Quốc phòng và An ninh của cơ quan Quốc hội giám sát.",
+          "Quân ủy Trung ương trực tiếp chỉ thị điều hành các bộ."
+        ],
+        ans: 0
+      },
+      {
+        id: 111, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 11,
+        q: "Theo Đại hội XIV, tư duy mới về kết hợp kinh tế - QPAN vùng lãnh thổ tập trung vào khía cạnh nào?",
+        opts: [
+          "Tối ưu hóa các cam kết thương mại để tích lũy ngân sách mua sắm khí tài.",
+          "Quy hoạch hạ tầng lưỡng dụng gắn chuỗi liên kết lục địa - biển quốc gia.",
+          "Thiết lập liên minh kinh tế chiến lược nhằm hạn chế rủi ro an ninh biên giới.",
+          "Đóng cửa các phân khúc thị trường nhạy cảm để bảo toàn tự chủ chiến lược."
+        ],
+        ans: 1
+      },
+      {
+        id: 112, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 12,
+        q: "Các biện pháp bảo vệ an ninh quốc gia là:",
+        opts: [
+          "Vận động quần chúng.",
+          "Kinh tế, vũ trang.",
+          "Ngoại giao, nghiệp vụ, pháp luật.",
+          "Cả 3 phương án trên."
+        ],
+        ans: 3
+      },
+      {
+        id: 113, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 13,
+        q: "Theo Kết luận 41-KL/TW, giải pháp nào nhằm nâng cao chất lượng chính trị cho lực lượng DBĐV?",
+        opts: [
+          "Tăng tỷ lệ đảng viên trong quân nhân dự bị. Chi bộ vững mạnh.",
+          "Tăng phụ cấp trách nhiệm và kéo dài thời hạn huấn luyện tập trung.",
+          "Hiện đại hóa vũ khí trang bị và phương tiện kỹ thuật cho dự bị nòng cốt.",
+          "Ưu tiên tuyển chọn công dân có trình độ đại học vào ngạch dự bị."
+        ],
+        ans: 0
+      },
+      {
+        id: 114, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 14,
+        q: "Vùng lãnh hải của quốc gia:",
+        opts: [
+          "Là vùng biển nằm bên ngoài và tiếp liền với vùng tiếp giáp lãnh hải.",
+          "Là vùng biển có chiều rộng 24 hải lý tính từ đường cơ sở vào trong.",
+          "Là vùng biển có chiều rộng 12 hải lý tính từ đường cơ sở trở ra.",
+          "Là vùng biển nằm bên ngoài vùng nội thuỷ có chiều rộng 24 hải lý."
+        ],
+        ans: 2
+      },
+      {
+        id: 115, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 15,
+        q: "Điểm phân biệt bản chất giữa phong trào bảo vệ an ninh Tổ quốc và các phong trào xã hội khác là gì?",
+        opts: [
+          "Đặt dưới sự quản lý nhà nước chuyên ngành của Công an và có tính pháp lý cao.",
+          "Huy động sức mạnh toàn dân nhằm mục tiêu tự quản lý đời sống xã hội.",
+          "Chỉ tập trung vào hoạt động tuần tra và trấn áp tội phạm ở cơ sở.",
+          "Được tài trợ toàn bộ kinh phí từ quỹ an ninh trật tự của Trung ương."
+        ],
+        ans: 0
+      },
+      {
+        id: 116, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 16,
+        q: "Một trong những nhiệm vụ của lực lượng vũ trang nhân dân hiện nay là:",
+        opts: [
+          "Tổ chức huấn luyện cho toàn dân về khả năng sẵn sàng chiến đấu.",
+          "Tổ chức và hướng dẫn quần chúng nhân dân thực hiện chiến tranh nhân dân.",
+          "Động viên, kiểm tra quần chúng nhân dân thực hiện trận chiến tranh nhân dân.",
+          "Xây dựng thế trận chiến tranh và tổ chức hướng dẫn quần chúng nhân dân thực hiện theo."
+        ],
+        ans: 3
+      },
+      {
+        id: 117, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 17,
+        q: "Phương châm huấn luyện đối với lực lượng dự bị động viên:",
+        opts: [
+          "Chất lượng, thiết thực, hiệu quả, tập trung có trọng tâm, trọng điểm.",
+          "Chất lượng, thiết thực, hiệu quả tập trung vào khoa học quân sự hiện đại.",
+          "Cơ bản, thống nhất coi trọng khâu kỹ thuật tác chiến, phối hợp giữa các lực lượng.",
+          "Chất lượng, thiết thực, hiệu quả, sát thực tế chiến đấu tại địa bàn."
+        ],
+        ans: 0
+      },
+      {
+        id: 118, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 18,
+        q: "Quy định độ tuổi thực hiện nghĩa vụ tham gia DQTV như thế nào:",
+        opts: [
+          "Công dân nam từ đủ 18 đến hết 45, công dân nữ từ đủ 18 đến hết 40 tuổi.",
+          "Công dân nam từ đủ 18 đến hết 40, công dân nữ từ đủ 18 đến hết 38 tuổi.",
+          "Công dân nam từ đủ 18 đến hết 38, công dân nữ từ đủ 18 đến hết 35 tuổi.",
+          "Công dân nam từ đủ 18 đến hết 35, công dân nữ từ đủ 18 đến hết 30 tuổi."
+        ],
+        ans: 0
+      },
+      {
+        id: 119, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 19,
+        q: "Biên giới quốc gia của Việt Nam được xác định bằng yếu tố nào:",
+        opts: [
+          "Hệ thống các mốc quốc giới trên đất liền, các mốc quốc giới trên biển...",
+          "Hệ thống các mốc quốc giới trên thực địa, các tọa độ trên hải đồ.",
+          "Hệ thống các đường biên giới, các toạ độ trên hải đồ.",
+          "Hệ thống các mốc quốc giới trên đất liền bằng các tọa độ."
+        ],
+        ans: 1
+      },
+      {
+        id: 120, setNum: 6, setLabel: "Đề 6 (Mã 25DL13.3 - P2)", qNumInSet: 20,
+        q: "Điểm mới Đại hội XIV về mặt trận đấu tranh giữ vai trò quyết định thắng lợi trong chiến tranh nhân dân:",
+        opts: [
+          "Đấu tranh không gian mạng.",
+          "Đấu tranh kinh tế.",
+          "Đấu tranh quân sự.",
+          "Đấu tranh ngoại giao."
+        ],
+        ans: 2
+      }
+    ];
+
+    /* =========================================================================
+       2. STORAGE & APPLICATION STATE
+       ========================================================================= */
+    const STORAGE_KEY = "MIL1210_120Q_PROGRESS_V1";
+    const LETTERS = ["A", "B", "C", "D"];
+    const EXAM_DURATION_SECONDS = 20 * 60; // 20:00
+
+    function getDefaultStorage() {
+      return {
+        // statusMap[questionId] = "mastered" | "wrong"
+        statusMap: {},
+        streak: 0,
+        bestExamScore: null, // { correct, total, percent, label }
+        examsCompleted: 0
+      };
+    }
+
+    let store = loadStorage();
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultStorage();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultStorage(),
+          ...parsed,
+          statusMap: parsed.statusMap && typeof parsed.statusMap === "object" ? parsed.statusMap : {}
+        };
+      } catch (err) {
+        return getDefaultStorage();
+      }
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (err) {
+        // Ignore storage quota errors in restricted environments
+      }
+    }
+
+    // Fisher-Yates shuffle helper
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /*
+     * Build a runtime question instance with independently shuffled A, B, C, D options.
+     * `correctSlot` (0..3) tells us which displayed A/B/C/D slot holds the true answer.
+     */
+    function buildShuffledQuestionInstance(qObj) {
+      const indices = shuffleArray([0, 1, 2, 3]);
+      const shuffledOptions = indices.map((origIdx) => ({
+        text: qObj.opts[origIdx],
+        isCorrect: origIdx === qObj.ans
+      }));
+      const correctSlot = shuffledOptions.findIndex((o) => o.isCorrect);
+      return {
+        ...qObj,
+        shuffledOptions,
+        correctSlot
+      };
+    }
+
+    // Current mode: "study" | "exam"
+    let currentMode = "study";
+
+    // Study mode state
+    let studyPool = []; // All 120 shuffled instances in current shuffle session
+    let studyFilter = "all"; // "all" | "wrong" | "unseen" | "mastered"
+    let filteredStudyList = [];
+    let currentStudyPos = 0;
+    // Session answers in study mode: sessionAnswers[question.id] = { pickedSlot, isCorrect }
+    let sessionAnswers = {};
+
+    // Exam mode state
+    let selectedExamSource = "random20"; // "random20" | "set1" .. "set6"
+    let examPhase = "setup"; // "setup" | "running" | "finished"
+    let examQuestions = []; // 20 shuffled question instances
+    let examAnswers = {}; // examAnswers[idx] = pickedSlot (0..3)
+    let examCurrentIdx = 0;
+    let examRemainingSec = EXAM_DURATION_SECONDS;
+    let examTimerId = null;
+
+    // Modal callback
+    let pendingModalAction = null;
+
+    /* =========================================================================
+       3. INITIALIZATION & MODE SWITCHING
+       ========================================================================= */
+    function initApp() {
+      reshuffleAllStudy(false);
+      updateGlobalStats();
+      renderExamView();
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      const tabStudy = document.getElementById("tab-study");
+      const tabExam = document.getElementById("tab-exam");
+      const studyView = document.getElementById("study-view");
+      const examView = document.getElementById("exam-view");
+
+      if (mode === "study") {
+        tabStudy.classList.add("active");
+        tabStudy.setAttribute("aria-selected", "true");
+        tabExam.classList.remove("active");
+        tabExam.setAttribute("aria-selected", "false");
+        studyView.style.display = "block";
+        examView.style.display = "none";
+        refreshStudyFilteredList(true);
+      } else {
+        tabExam.classList.add("active");
+        tabExam.setAttribute("aria-selected", "true");
+        tabStudy.classList.remove("active");
+        tabStudy.setAttribute("aria-selected", "false");
+        examView.style.display = "block";
+        studyView.style.display = "none";
+        renderExamView();
+      }
+    }
+
+    function updateGlobalStats() {
+      let masteredCount = 0;
+      let wrongCount = 0;
+      let unseenCount = 0;
+
+      for (const q of QUESTIONS_DATA) {
+        const st = store.statusMap[q.id];
+        if (st === "mastered") masteredCount++;
+        else if (st === "wrong") wrongCount++;
+        else unseenCount++;
+      }
+
+      const pct = Math.round((masteredCount / QUESTIONS_DATA.length) * 100);
+      document.getElementById("stat-mastered").textContent = `${masteredCount} / ${QUESTIONS_DATA.length} (${pct}%)`;
+      document.getElementById("stat-progress-bar").style.width = `${pct}%`;
+      document.getElementById("stat-wrong").textContent = String(wrongCount);
+      document.getElementById("stat-streak").textContent = String(store.streak || 0);
+
+      if (store.bestExamScore) {
+        document.getElementById("stat-best-exam").textContent =
+          `${store.bestExamScore.correct}/20 (${store.bestExamScore.score10}đ)`;
+      } else {
+        document.getElementById("stat-best-exam").textContent = "—";
+      }
+
+      document.getElementById("count-all").textContent = String(QUESTIONS_DATA.length);
+      document.getElementById("count-wrong").textContent = String(wrongCount);
+      document.getElementById("count-unseen").textContent = String(unseenCount);
+      document.getElementById("count-mastered").textContent = String(masteredCount);
+    }
+
+    /* =========================================================================
+       4. STUDY & MEMORIZATION MODE LOGIC
+       ========================================================================= */
+    function reshuffleAllStudy(showToastBanner = true) {
+      studyPool = shuffleArray(QUESTIONS_DATA).map(buildShuffledQuestionInstance);
+      sessionAnswers = {};
+      currentStudyPos = 0;
+      refreshStudyFilteredList(true, showToastBanner);
+    }
+
+    function setStudyFilter(filterKey) {
+      studyFilter = filterKey;
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === filterKey);
+      });
+      currentStudyPos = 0;
+      refreshStudyFilteredList(true, false);
+    }
+
+    function matchesFilter(qInst) {
+      const st = store.statusMap[qInst.id];
+      if (studyFilter === "wrong") return st === "wrong";
+      if (studyFilter === "unseen") return !st;
+      if (studyFilter === "mastered") return st === "mastered";
+      return true;
+    }
+
+    function refreshStudyFilteredList(keepCurrentIfPossible = true, justReshuffled = false) {
+      const currentItem = filteredStudyList[currentStudyPos];
+      filteredStudyList = studyPool.filter(matchesFilter);
+
+      if (filteredStudyList.length === 0) {
+        currentStudyPos = 0;
+      } else if (keepCurrentIfPossible && currentItem) {
+        const foundIdx = filteredStudyList.findIndex((item) => item.id === currentItem.id);
+        currentStudyPos = foundIdx >= 0 ? foundIdx : 0;
+      } else if (currentStudyPos >= filteredStudyList.length) {
+        currentStudyPos = 0;
+      }
+
+      renderStudyView(justReshuffled);
+    }
+
+    function renderStudyView(justReshuffled = false) {
+      updateGlobalStats();
+
+      const jumpSelect = document.getElementById("jump-question-select");
+      const miniGrid = document.getElementById("study-mini-grid");
+      const qContainer = document.getElementById("study-question-container");
+      const filterCountEl = document.getElementById("sidebar-filter-count");
+
+      filterCountEl.textContent = `${filteredStudyList.length} câu`;
+
+      // Populate jump dropdown
+      jumpSelect.innerHTML = "";
+      if (filteredStudyList.length === 0) {
+        const opt = document.createElement("option");
+        opt.textContent = "Không có câu thuộc lọc này";
+        jumpSelect.appendChild(opt);
+        jumpSelect.disabled = true;
+      } else {
+        jumpSelect.disabled = false;
+        filteredStudyList.forEach((item, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          const mark = store.statusMap[item.id] === "mastered" ? "✓ " : store.statusMap[item.id] === "wrong" ? "✕ " : "";
+          opt.textContent = `${mark}Vị trí ${idx + 1}/${filteredStudyList.length} (Gốc #${item.id})`;
+          if (idx === currentStudyPos) opt.selected = true;
+          jumpSelect.appendChild(opt);
+        });
+      }
+
+      // Render mini question map
+      miniGrid.innerHTML = "";
+      filteredStudyList.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mini-btn";
+        if (idx === currentStudyPos) btn.classList.add("current");
+        if (store.statusMap[item.id] === "mastered") btn.classList.add("is-mastered");
+        else if (store.statusMap[item.id] === "wrong") btn.classList.add("is-wrong");
+        btn.textContent = String(idx + 1);
+        btn.title = `Câu thứ ${idx + 1} (Câu gốc #${item.id} - ${item.setLabel})`;
+        btn.onclick = () => {
+          currentStudyPos = idx;
+          renderStudyView(false);
+        };
+        miniGrid.appendChild(btn);
+      });
+
+      // Empty state when filter has 0 questions
+      if (filteredStudyList.length === 0) {
+        const emptyMsg =
+          studyFilter === "wrong"
+            ? "Tuyệt vời! Hiện tại bạn không có câu nào nằm trong danh sách Câu sai / Cần ôn."
+            : studyFilter === "unseen"
+            ? "Bạn đã làm qua toàn bộ 120 câu hỏi rồi!"
+            : "Chưa có câu nào được đánh dấu Đã thuộc. Hãy bắt đầu trả lời các câu hỏi nhé!";
+
+        qContainer.innerHTML = `
+          <div class="empty-state">
+            <p style="font-weight:700; font-size:1rem; margin-bottom:10px;">${escapeHtml(emptyMsg)}</p>
+            <button type="button" class="btn btn-primary" onclick="setStudyFilter('all')">
+              Xem tất cả 120 câu
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = filteredStudyList[currentStudyPos];
+      const answeredInfo = sessionAnswers[item.id] || null;
+      const savedStatus = store.statusMap[item.id];
+
+      let masteryBadgeHtml = `<span class="q-mastery-badge unseen">Chưa làm</span>`;
+      if (savedStatus === "mastered") {
+        masteryBadgeHtml = `<span class="q-mastery-badge mastered">✓ Đã thuộc</span>`;
+      } else if (savedStatus === "wrong") {
+        masteryBadgeHtml = `<span class="q-mastery-badge needs-review">✕ Cần ôn lại</span>`;
+      }
+
+      const optionsHtml = item.shuffledOptions
+        .map((opt, slotIdx) => {
+          const letter = LETTERS[slotIdx];
+          let cls = "option-btn";
+          if (answeredInfo) {
+            if (slotIdx === item.correctSlot) {
+              cls += " correct";
+            } else if (slotIdx === answeredInfo.pickedSlot && !answeredInfo.isCorrect) {
+              cls += " wrong";
+            } else {
+              cls += " dimmed";
+            }
+          }
+          return `
+            <button
+              type="button"
+              class="${cls}"
+              ${answeredInfo ? "disabled" : `onclick="handleStudyAnswer(${slotIdx})"`}
+              aria-label="Đáp án ${letter}: ${escapeHtml(opt.text)}"
+            >
+              <span class="option-key">${letter}</span>
+              <span class="option-text">${escapeHtml(opt.text)}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      let feedbackHtml = "";
+      if (justReshuffled && !answeredInfo) {
+        feedbackHtml += `
+          <div class="feedback-box" style="background:var(--brand-soft); border-color:var(--brand-border); color:var(--brand-primary); margin-bottom:12px;">
+            🔀 Đã xáo trộn lại thứ tự 120 câu hỏi và đảo ngẫu nhiên vị trí A, B, C, D của từng câu.
+          </div>
+        `;
+      }
+
+      if (answeredInfo) {
+        const correctLetter = LETTERS[item.correctSlot];
+        const correctText = item.shuffledOptions[item.correctSlot].text;
+        if (answeredInfo.isCorrect) {
+          feedbackHtml += `
+            <div class="feedback-box is-correct">
+              <strong>✓ Chính xác!</strong> Đáp án đúng là <strong>${correctLetter}</strong>: ${escapeHtml(correctText)}.
+            </div>
+          `;
+        } else {
+          const pickedLetter = LETTERS[answeredInfo.pickedSlot];
+          feedbackHtml += `
+            <div class="feedback-box is-wrong">
+              <strong>✕ Chưa chính xác!</strong> Bạn chọn <strong>${pickedLetter}</strong>. Đáp án đúng là <strong>${correctLetter}</strong>: ${escapeHtml(correctText)}.
+            </div>
+          `;
+        }
+      }
+
+      qContainer.innerHTML = `
+        <article class="question-card">
+          <div class="q-meta-row">
+            <div class="q-badges">
+              <span class="q-index-badge">Câu ${currentStudyPos + 1} / ${filteredStudyList.length}</span>
+              <span class="q-set-badge">${escapeHtml(item.setLabel)} • Câu ${item.qNumInSet} (ID #${item.id})</span>
+              ${masteryBadgeHtml}
+            </div>
+            <button type="button" class="btn btn-secondary" style="padding:5px 10px; font-size:0.78rem;" onclick="reshuffleCurrentQuestionOptions()">
+              ↻ Đảo A-B-C-D câu này
+            </button>
+          </div>
+
+          <h2 class="q-prompt">${escapeHtml(item.q)}</h2>
+
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+
+          ${feedbackHtml}
+
+          <div class="q-footer-nav">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              ${currentStudyPos === 0 ? "disabled" : `onclick="stepStudyQuestion(-1)"`}
+            >
+              ← Câu trước
+            </button>
+
+            <div style="display:flex; gap:8px;">
+              ${
+                answeredInfo
+                  ? `<button type="button" class="btn btn-secondary" onclick="retryCurrentStudyQuestion()">Làm lại câu này</button>`
+                  : ""
+              }
+              <button
+                type="button"
+                class="btn btn-primary"
+                ${currentStudyPos >= filteredStudyList.length - 1 ? "disabled" : `onclick="stepStudyQuestion(1)"`}
+              >
+                Câu tiếp theo →
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function handleStudyAnswer(pickedSlot) {
+      const item = filteredStudyList[currentStudyPos];
+      if (!item || sessionAnswers[item.id]) return;
+
+      const isCorrect = pickedSlot === item.correctSlot;
+      sessionAnswers[item.id] = { pickedSlot, isCorrect };
+
+      if (isCorrect) {
+        store.statusMap[item.id] = "mastered";
+        store.streak = (store.streak || 0) + 1;
+      } else {
+        store.statusMap[item.id] = "wrong";
+        store.streak = 0;
+      }
+
+      saveStorage();
+      renderStudyView(false);
+    }
+
+    function retryCurrentStudyQuestion() {
+      const item = filteredStudyList[currentStudyPos];
+      if (!item) return;
+      delete sessionAnswers[item.id];
+      // Re-shuffle options on retry so user practices content rather than slot
+      const fresh = buildShuffledQuestionInstance(item);
+      const poolIdx = studyPool.findIndex((p) => p.id === item.id);
+      if (poolIdx >= 0) studyPool[poolIdx] = fresh;
+      filteredStudyList[currentStudyPos] = fresh;
+      renderStudyView(false);
+    }
+
+    function reshuffleCurrentQuestionOptions() {
+      const item = filteredStudyList[currentStudyPos];
+      if (!item) return;
+      delete sessionAnswers[item.id];
+      const fresh = buildShuffledQuestionInstance(item);
+      const poolIdx = studyPool.findIndex((p) => p.id === item.id);
+      if (poolIdx >= 0) studyPool[poolIdx] = fresh;
+      filteredStudyList[currentStudyPos] = fresh;
+      renderStudyView(false);
+    }
+
+    function stepStudyQuestion(delta) {
+      const nextPos = currentStudyPos + delta;
+      if (nextPos >= 0 && nextPos < filteredStudyList.length) {
+        currentStudyPos = nextPos;
+        renderStudyView(false);
+      }
+    }
+
+    function jumpToStudyIndex(val) {
+      const idx = Number(val);
+      if (!Number.isNaN(idx) && idx >= 0 && idx < filteredStudyList.length) {
+        currentStudyPos = idx;
+        renderStudyView(false);
+      }
+    }
+
+    /* =========================================================================
+       5. 20-QUESTION 20-MINUTE MOCK EXAM MODE
+       ========================================================================= */
+    function selectExamSource(sourceKey) {
+      selectedExamSource = sourceKey;
+      renderExamView();
+    }
+
+    function startMockExam() {
+      clearExamTimer();
+
+      let baseList = [];
+      if (selectedExamSource === "random20") {
+        baseList = shuffleArray(QUESTIONS_DATA).slice(0, 20);
+      } else {
+        const setNum = Number(selectedExamSource.replace("set", ""));
+        baseList = shuffleArray(QUESTIONS_DATA.filter((q) => q.setNum === setNum));
+      }
+
+      examQuestions = baseList.map(buildShuffledQuestionInstance);
+      examAnswers = {};
+      examCurrentIdx = 0;
+      examRemainingSec = EXAM_DURATION_SECONDS;
+      examPhase = "running";
+
+      examTimerId = setInterval(() => {
+        examRemainingSec--;
+        updateTimerUI();
+        if (examRemainingSec <= 0) {
+          finishMockExam(true);
+        }
+      }, 1000);
+
+      renderExamView();
+    }
+
+    function clearExamTimer() {
+      if (examTimerId) {
+        clearInterval(examTimerId);
+        examTimerId = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const clamped = Math.max(0, sec);
+      const m = Math.floor(clamped / 60);
+      const s = clamped % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById("exam-timer-display");
+      if (!el) return;
+      el.textContent = formatTime(examRemainingSec);
+      el.classList.remove("warning", "danger");
+      if (examRemainingSec <= 60) {
+        el.classList.add("danger");
+      } else if (examRemainingSec <= 300) {
+        el.classList.add("warning");
+      }
+    }
+
+    function pickExamOption(slotIdx) {
+      if (examPhase !== "running") return;
+      examAnswers[examCurrentIdx] = slotIdx;
+      renderExamView();
+    }
+
+    function stepExamQuestion(delta) {
+      const next = examCurrentIdx + delta;
+      if (next >= 0 && next < examQuestions.length) {
+        examCurrentIdx = next;
+        renderExamView();
+      }
+    }
+
+    function jumpExamQuestion(idx) {
+      if (idx >= 0 && idx < examQuestions.length) {
+        examCurrentIdx = idx;
+        renderExamView();
+      }
+    }
+
+    function requestSubmitExam() {
+      const answeredCount = Object.keys(examAnswers).length;
+      const unanswered = examQuestions.length - answeredCount;
+      const bodyMsg =
+        unanswered > 0
+          ? `Bạn còn ${unanswered} câu chưa chọn đáp án. Bạn có chắc muốn nộp bài thi thử ngay bây giờ không?`
+          : `Bạn đã trả lời đủ ${examQuestions.length}/${examQuestions.length} câu. Xác nhận nộp bài và chấm điểm?`;
+
+      openConfirmModal("Nộp bài thi thử 20 câu", bodyMsg, () => {
+        finishMockExam(false);
+      });
+    }
+
+    function finishMockExam(autoSubmitted = false) {
+      clearExamTimer();
+      examPhase = "finished";
+
+      let correctCount = 0;
+      examQuestions.forEach((qItem, idx) => {
+        const picked = examAnswers[idx];
+        const isCorrect = picked === qItem.correctSlot;
+        if (isCorrect) {
+          correctCount++;
+          store.statusMap[qItem.id] = "mastered";
+        } else {
+          store.statusMap[qItem.id] = "wrong";
+        }
+      });
+
+      const score10 = ((correctCount / examQuestions.length) * 10).toFixed(2);
+      const pct = Math.round((correctCount / examQuestions.length) * 100);
+      store.examsCompleted = (store.examsCompleted || 0) + 1;
+
+      if (!store.bestExamScore || correctCount > store.bestExamScore.correct) {
+        store.bestExamScore = {
+          correct: correctCount,
+          total: examQuestions.length,
+          percent: pct,
+          score10
+        };
+      }
+
+      saveStorage();
+      updateGlobalStats();
+      renderExamView(autoSubmitted);
+    }
+
+    function renderExamView(autoSubmitted = false) {
+      const container = document.getElementById("exam-container");
+
+      if (examPhase === "setup") {
+        const setOptions = [
+          { key: "random20", title: "Ngẫu nhiên 20 câu (Toàn bộ 120 câu)", desc: "Trộn ngẫu nhiên 20 câu từ 6 đề, đảo A-B-C-D." },
+          { key: "set1", title: "Đề 1 (Mã 25ĐL13.4)", desc: "20 câu hỏi chuẩn của Đề 1 (đảo A-B-C-D)." },
+          { key: "set2", title: "Đề 2 (Trang 4–7)", desc: "20 câu hỏi chuẩn của Đề 2 (đảo A-B-C-D)." },
+          { key: "set3", title: "Đề 3 (Mã 25DL13.3 - P1)", desc: "20 câu hỏi chuẩn của Đề 3 (đảo A-B-C-D)." },
+          { key: "set4", title: "Đề 4 (Trang 10–13)", desc: "20 câu hỏi chuẩn của Đề 4 (đảo A-B-C-D)." },
+          { key: "set5", title: "Đề 5 (Trang 14–16)", desc: "20 câu hỏi chuẩn của Đề 5 (đảo A-B-C-D)." },
+          { key: "set6", title: "Đề 6 (Mã 25DL13.3 - P2)", desc: "20 câu hỏi chuẩn của Đề 6 (đảo A-B-C-D)." }
+        ];
+
+        const cardsHtml = setOptions
+          .map(
+            (opt) => `
+            <button
+              type="button"
+              class="set-choice-card ${selectedExamSource === opt.key ? "selected" : ""}"
+              onclick="selectExamSource('${opt.key}')"
+            >
+              <div class="set-choice-title">${escapeHtml(opt.title)}</div>
+              <div class="set-choice-desc">${escapeHtml(opt.desc)}</div>
+            </button>
+          `
+          )
+          .join("");
+
+        container.innerHTML = `
+          <div class="exam-setup-card">
+            <span class="q-index-badge">THI THỬ MÔ PHỎNG</span>
+            <h2 style="font-size:1.35rem; font-weight:800; margin-top:10px;">Đề Thi Học Phần 1 — MIL1210 (20 Câu / 20 Phút)</h2>
+            <p style="color:var(--text-secondary); font-size:0.92rem; margin-top:6px;">
+              Đồng hồ đếm ngược <strong>20:00</strong>. Các phương án A, B, C, D được đảo ngẫu nhiên ở mỗi lần thi. Khi nộp bài, hệ thống sẽ chấm điểm và cập nhật trạng thái câu đúng/sai vào mục Ôn tập.
+            </p>
+
+            <div class="exam-setup-grid">
+              ${cardsHtml}
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" style="padding:11px 22px; font-size:0.95rem;" onclick="startMockExam()">
+                ▶ Bắt đầu làm bài (20 phút)
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (examPhase === "running") {
+        const qItem = examQuestions[examCurrentIdx];
+        const pickedSlot = examAnswers[examCurrentIdx];
+        const answeredCount = Object.keys(examAnswers).length;
+
+        const miniBtnsHtml = examQuestions
+          .map((_, idx) => {
+            const isAns = examAnswers[idx] !== undefined;
+            const cls = [
+              "mini-btn",
+              idx === examCurrentIdx ? "current" : "",
+              isAns ? "exam-answered" : ""
+            ]
+              .filter(Boolean)
+              .join(" ");
+            return `<button type="button" class="${cls}" onclick="jumpExamQuestion(${idx})">${idx + 1}</button>`;
+          })
+          .join("");
+
+        const optionsHtml = qItem.shuffledOptions
+          .map((opt, slotIdx) => {
+            const letter = LETTERS[slotIdx];
+            const isSelected = pickedSlot === slotIdx;
+            return `
+              <button
+                type="button"
+                class="option-btn ${isSelected ? "selected" : ""}"
+                style="${isSelected ? "border-color:var(--brand-primary); background:var(--brand-soft);" : ""}"
+                onclick="pickExamOption(${slotIdx})"
+              >
+                <span class="option-key" style="${isSelected ? "background:var(--brand-primary); color:#fff; border-color:var(--brand-primary);" : ""}">${letter}</span>
+                <span class="option-text" style="${isSelected ? "font-weight:700; color:var(--brand-primary);" : ""}">${escapeHtml(opt.text)}</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        container.innerHTML = `
+          <div class="exam-top-bar">
+            <div>
+              <div style="font-weight:800; font-size:0.95rem;">
+                Đang làm bài thi thử — Đã chọn ${answeredCount}/${examQuestions.length} câu
+              </div>
+              <div style="font-size:0.78rem; color:var(--text-secondary);">
+                Bạn có thể bấm trực tiếp vào số câu ở bảng bên cạnh để chuyển qua lại.
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div id="exam-timer-display" class="timer-box">${formatTime(examRemainingSec)}</div>
+              <button type="button" class="btn btn-success" onclick="requestSubmitExam()">
+                ✓ Nộp bài
+              </button>
+            </div>
+          </div>
+
+          <div class="study-grid">
+            <article class="question-card">
+              <div class="q-meta-row">
+                <div class="q-badges">
+                  <span class="q-index-badge">Câu ${examCurrentIdx + 1} / ${examQuestions.length}</span>
+                  <span class="q-set-badge">${escapeHtml(qItem.setLabel)}</span>
+                </div>
+                <span style="font-size:0.8rem; font-weight:700; color:${pickedSlot !== undefined ? "var(--brand-primary)" : "var(--text-muted)"};">
+                  ${pickedSlot !== undefined ? `Đã chọn: ${LETTERS[pickedSlot]}` : "Chưa chọn đáp án"}
+                </span>
+              </div>
+
+              <h2 class="q-prompt">${escapeHtml(qItem.q)}</h2>
+              <div class="options-list">${optionsHtml}</div>
+
+              <div class="q-footer-nav">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  ${examCurrentIdx === 0 ? "disabled" : `onclick="stepExamQuestion(-1)"`}
+                >
+                  ← Câu trước
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  ${examCurrentIdx >= examQuestions.length - 1 ? "disabled" : `onclick="stepExamQuestion(1)"`}
+                >
+                  Câu tiếp theo →
+                </button>
+              </div>
+            </article>
+
+            <aside class="sidebar-card">
+              <div class="sidebar-title">
+                <span>Phiếu trả lời</span>
+                <span style="font-size:0.78rem; color:var(--brand-primary);">${answeredCount}/${examQuestions.length}</span>
+              </div>
+              <div class="legend-row">
+                <span class="legend-dot"><i style="background:var(--brand-primary);"></i>Đã chọn</span>
+                <span class="legend-dot"><i style="background:var(--bg-subtle); border:1px solid var(--border-light);"></i>Chưa chọn</span>
+              </div>
+              <div class="mini-grid">${miniBtnsHtml}</div>
+            </aside>
+          </div>
+        `;
+        updateTimerUI();
+        return;
+      }
+
+      if (examPhase === "finished") {
+        let correctCount = 0;
+        const reviewHtml = examQuestions
+          .map((qItem, idx) => {
+            const picked = examAnswers[idx];
+            const isCorrect = picked === qItem.correctSlot;
+            if (isCorrect) correctCount++;
+
+            const correctLetter = LETTERS[qItem.correctSlot];
+            const correctText = qItem.shuffledOptions[qItem.correctSlot].text;
+            const pickedText =
+              picked !== undefined
+                ? `${LETTERS[picked]}: ${qItem.shuffledOptions[picked].text}`
+                : "Không chọn";
+
+            return `
+              <div class="review-item ${isCorrect ? "right" : "wrong"}">
+                <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                  <strong>Câu ${idx + 1} (ID #${qItem.id} • ${escapeHtml(qItem.setLabel)})</strong>
+                  <span class="q-mastery-badge ${isCorrect ? "mastered" : "needs-review"}">
+                    ${isCorrect ? "✓ Đúng" : "✕ Sai"}
+                  </span>
+                </div>
+                <p style="font-weight:600; margin-bottom:8px;">${escapeHtml(qItem.q)}</p>
+                <div style="font-size:0.86rem; color:var(--text-secondary);">
+                  <div><strong>Bạn chọn:</strong> ${escapeHtml(pickedText)}</div>
+                  <div style="color:var(--correct-text); margin-top:2px;">
+                    <strong>Đáp án đúng (${correctLetter}):</strong> ${escapeHtml(correctText)}
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        const score10 = ((correctCount / examQuestions.length) * 10).toFixed(2);
+        const pct = Math.round((correctCount / examQuestions.length) * 100);
+
+        container.innerHTML = `
+          <div class="result-banner">
+            ${
+              autoSubmitted
+                ? `<div class="feedback-box is-wrong" style="margin-bottom:12px;">Hết giờ làm bài (20:00) — Hệ thống đã tự động nộp bài!</div>`
+                : ""
+            }
+            <div style="font-size:0.85rem; font-weight:700; color:var(--text-secondary);">KẾT QUẢ BÀI THI THỬ</div>
+            <div class="score-big">${score10} điểm</div>
+            <div style="font-size:1rem; font-weight:700; color:var(--text-primary);">
+              Đúng ${correctCount} / ${examQuestions.length} câu (${pct}%)
+            </div>
+            <div style="margin-top:16px; display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+              <button type="button" class="btn btn-primary" onclick="startMockExam()">
+                ↻ Làm đề mới ngay
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="examPhase='setup'; renderExamView();">
+                Chọn loại đề khác
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="switchMode('study')">
+                Sang chế độ Ôn 120 câu
+              </button>
+            </div>
+          </div>
+
+          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:12px;">Chi tiết đối chiếu từng câu</h3>
+          ${reviewHtml}
+        `;
+      }
+    }
+
+    /* =========================================================================
+       6. RESET PROGRESS & MODAL HELPERS (NO alert() / confirm())
+       ========================================================================= */
+    function openResetModal() {
+      openConfirmModal(
+        "Reset toàn bộ tiến độ học tập?",
+        "Thao tác này sẽ xóa trạng thái Đã thuộc / Cần ôn của 120 câu, chuỗi đúng và điểm thi thử cao nhất trên trình duyệt này.",
+        () => {
+          store = getDefaultStorage();
+          saveStorage();
+          sessionAnswers = {};
+          refreshStudyFilteredList(true, false);
+        }
+      );
+    }
+
+    function openConfirmModal(title, body, onConfirm) {
+      pendingModalAction = onConfirm;
+      document.getElementById("modal-title-text").textContent = title;
+      document.getElementById("modal-body-text").textContent = body;
+      document.getElementById("confirm-modal").classList.add("open");
+    }
+
+    function closeModal() {
+      pendingModalAction = null;
+      document.getElementById("confirm-modal").classList.remove("open");
+    }
+
+    document.getElementById("modal-confirm-btn").addEventListener("click", () => {
+      const fn = pendingModalAction;
+      closeModal();
+      if (typeof fn === "function") fn();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* =========================================================================
+       7. KEYBOARD SHORTCUTS FOR STUDY MODE
+       ========================================================================= */
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("confirm-modal").classList.contains("open")) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+
+      if (currentMode !== "study") return;
+      if (e.target && ["SELECT", "INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+      if (!filteredStudyList.length) return;
+
+      const key = e.key.toUpperCase();
+      const slotMap = { "1": 0, "A": 0, "2": 1, "B": 1, "3": 2, "C": 2, "4": 3, "D": 3 };
+
+      if (Object.prototype.hasOwnProperty.call(slotMap, key)) {
+        const item = filteredStudyList[currentStudyPos];
+        if (item && !sessionAnswers[item.id]) {
+          e.preventDefault();
+          handleStudyAnswer(slotMap[key]);
+        }
+      } else if (e.key === "Enter" || e.key === "ArrowRight") {
+        if (currentStudyPos < filteredStudyList.length - 1) {
+          e.preventDefault();
+          stepStudyQuestion(1);
+        }
+      } else if (e.key === "ArrowLeft") {
+        if (currentStudyPos > 0) {
+          e.preventDefault();
+          stepStudyQuestion(-1);
+        }
+      }
+    });
+
+    // Boot application
+    initApp();
+  </script>
+</body>
+</html>
